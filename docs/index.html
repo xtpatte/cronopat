@@ -307,6 +307,12 @@
     font-size: 1rem;
   }
 
+  /* ── LANG SWITCHER ── */
+  .lang-switcher { display:flex; gap:2px; margin-left:auto; flex-shrink:0; }
+  .lang-btn { background:none; border:none; font-size:1.15rem; cursor:pointer; opacity:0.35; padding:2px 5px; border-radius:6px; transition:opacity 0.15s, background 0.15s; line-height:1; }
+  .lang-btn:hover { opacity:0.75; }
+  .lang-btn.active { opacity:1; background:rgba(0,184,148,0.12); }
+
   /* ── FOOTER ── */
   footer {
     text-align: center;
@@ -323,27 +329,34 @@
 <nav>
   <span class="nav-logo">CronoPat</span>
   <span class="nav-sep">|</span>
-  <a href="#inizio">Inizio</a>
-  <a href="#database">Database</a>
-  <a href="#setup">Setup gara</a>
-  <a href="#gara">In gara</a>
-  <a href="#allenamento">Allenamento</a>
-  <a href="#risultati">Risultati</a>
-  <a href="#live">Live</a>
-  <a href="#nascosti">Gesti nascosti</a>
-  <a href="#pro">PRO</a>
-  <a href="#faq">FAQ</a>
+  <a href="#inizio" data-nav="start">Inizio</a>
+  <a href="#database" data-nav="db">Database</a>
+  <a href="#setup" data-nav="setup">Setup gara</a>
+  <a href="#gara" data-nav="race">In gara</a>
+  <a href="#allenamento" data-nav="training">Allenamento</a>
+  <a href="#risultati" data-nav="results">Risultati</a>
+  <a href="#live" data-nav="live">Live</a>
+  <a href="#nascosti" data-nav="hidden">Gesti nascosti</a>
+  <a href="#pro" data-nav="pro">PRO</a>
+  <a href="#faq" data-nav="faq">FAQ</a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="it" onclick="setLang('it')">🇮🇹</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇬🇧</button>
+    <button class="lang-btn" data-lang="es" onclick="setLang('es')">🇪🇸</button>
+    <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">🇫🇷</button>
+    <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">🇧🇷</button>
+  </div>
 </nav>
 
 <div class="hero">
   <span class="hero-icon">🏊</span>
   <h1>CronoPat</h1>
-  <p>Cronometro professionale per nuoto, atletica e sport acquatici.<br>Questa guida ti accompagna dalla prima installazione all'uso avanzato.</p>
+  <p id="hero-sub">Cronometro professionale per nuoto, atletica e sport acquatici.<br>Questa guida ti accompagna dalla prima installazione all'uso avanzato.</p>
   <div class="badges">
     <span class="badge green">iOS &amp; Android</span>
-    <span class="badge">Versione 250.68</span>
-    <span class="badge">5 lingue</span>
-    <span class="badge">11 temi</span>
+    <span class="badge">Versione 251.69</span>
+    <span class="badge" id="badge-langs">5 lingue</span>
+    <span class="badge" id="badge-themes">11 temi</span>
   </div>
 </div>
 
@@ -353,9 +366,9 @@
   <div class="section" id="inizio">
     <div class="section-header">
       <span class="section-icon">🚀</span>
-      <h2>Primo avvio</h2>
+      <h2 id="title-start">Primo avvio</h2>
     </div>
-
+  <div id="body-start">
     <p>Dopo l'installazione, CronoPat si avvia con un <strong>trial gratuito di 7 giorni</strong> con tutte le funzionalità PRO attive. Puoi usarla subito senza registrazioni.</p>
 
     <h3>Impostazioni iniziali consigliate</h3>
@@ -375,13 +388,15 @@
     </div>
   </div>
 
+  </div><!-- /body-start -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="database">
     <div class="section-header">
       <span class="section-icon">👥</span>
-      <h2>Database atleti</h2>
+      <h2 id="title-db">Database atleti</h2>
     </div>
-
+  <div id="body-db">
     <p>Prima di cronometrare una gara, carica gli atleti nel database. Puoi farlo manualmente, da CSV, o sincronizzando un Google Sheet.</p>
 
     <h3>Aggiungere atleti manualmente</h3>
@@ -426,13 +441,15 @@
     </div>
   </div>
 
+  </div><!-- /body-db -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="setup">
     <div class="section-header">
       <span class="section-icon">⚙️</span>
-      <h2>Configurare una gara</h2>
+      <h2 id="title-setup">Configurare una gara</h2>
     </div>
-
+  <div id="body-setup">
     <p>Prima di ogni gara, imposta i dettagli nella schermata di setup. Ci vuole meno di un minuto.</p>
 
     <h3>Campi da compilare</h3>
@@ -463,13 +480,15 @@
     </div>
   </div>
 
+  </div><!-- /body-setup -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="gara">
     <div class="section-header">
       <span class="section-icon">⏱️</span>
-      <h2>Durante la gara</h2>
+      <h2 id="title-race">Durante la gara</h2>
     </div>
-
+  <div id="body-race">
     <h3>Partenza</h3>
     <p>Hai due modi per far partire il cronometro:</p>
     <div class="grid">
@@ -511,13 +530,15 @@
     <p>Seleziona la modalità <strong>Staffette</strong> nel setup. Ogni squadra ha fino a 4 frazionisti. Al tocco di parete del primo frazionista, il timer passa automaticamente al secondo — basta premere LAP al momento del cambio.</p>
   </div>
 
+  </div><!-- /body-race -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="allenamento">
     <div class="section-header">
       <span class="section-icon">🏋️</span>
-      <h2>Modalità allenamento</h2>
+      <h2 id="title-training">Modalità allenamento</h2>
     </div>
-
+  <div id="body-training">
     <p>La modalità allenamento è progettata per sessioni con più ripetizioni e recuperi. Ogni atleta ha il proprio timer indipendente.</p>
 
     <h3>Pulsanti specifici dell'allenamento</h3>
@@ -538,13 +559,15 @@
     </ul>
   </div>
 
+  </div><!-- /body-training -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="risultati">
     <div class="section-header">
       <span class="section-icon">🏆</span>
-      <h2>Risultati ed export</h2>
+      <h2 id="title-results">Risultati ed export</h2>
     </div>
-
+  <div id="body-results">
     <p>Al termine di ogni batteria i risultati vengono salvati automaticamente. Puoi vederli, esportarli e condividerli in qualsiasi momento.</p>
 
     <h3>Le tre viste della classifica</h3>
@@ -572,13 +595,15 @@
     </div>
   </div>
 
+  </div><!-- /body-results -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="live">
     <div class="section-header">
       <span class="section-icon">📡</span>
-      <h2>CronoPat Live</h2>
+      <h2 id="title-live">CronoPat Live</h2>
     </div>
-
+  <div id="body-live">
     <p><strong>CronoPat Live</strong> trasmette i risultati in tempo reale su qualsiasi schermo connesso alla stessa rete Wi-Fi: TV, tablet, proiettore, laptop del pubblico. Non serve internet.</p>
 
     <h3>Come attivarlo</h3>
@@ -617,13 +642,15 @@
     </div>
   </div>
 
+  </div><!-- /body-live -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="nascosti">
     <div class="section-header">
       <span class="section-icon">🔐</span>
-      <h2>Gesti nascosti</h2>
+      <h2 id="title-hidden">Gesti nascosti</h2>
     </div>
-
+  <div id="body-hidden">
     <p>CronoPat ha alcune funzioni avanzate accessibili tramite <strong>pressione prolungata</strong> (tieni premuto circa 1 secondo). Il telefono vibra leggermente per confermare l'azione.</p>
 
     <ul class="hidden-list">
@@ -666,13 +693,15 @@
     </div>
   </div>
 
+  </div><!-- /body-hidden -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="pro">
     <div class="section-header">
       <span class="section-icon">⭐</span>
-      <h2>Versione PRO</h2>
+      <h2 id="title-pro">Versione PRO</h2>
     </div>
-
+  <div id="body-pro">
     <p>CronoPat è gratuita con un trial di 7 giorni (estendibile a 14). La versione PRO si acquista una volta sola o con abbonamento mensile.</p>
 
     <table class="pro-table">
@@ -707,13 +736,15 @@
     </div>
   </div>
 
+  </div><!-- /body-pro -->
+
   <!-- ══════════════════════════════════════════ -->
   <div class="section" id="faq">
     <div class="section-header">
       <span class="section-icon">❓</span>
-      <h2>Domande frequenti</h2>
+      <h2 id="title-faq">Domande frequenti</h2>
     </div>
-
+  <div id="body-faq">
     <h3>Il Live non si connette — cosa faccio?</h3>
     <p>Assicurati che telefono e schermo siano sulla <strong>stessa rete Wi-Fi</strong>. Se usi l'hotspot del telefono, connetti lo schermo all'hotspot. Su iPhone, al primo avvio del Live devi premere <em>Consenti</em> quando appare la richiesta di permesso rete locale.</p>
 
@@ -733,12 +764,812 @@
     <p>Sì. CronoPat supporta atletica, ciclismo, triathlon, salvamento acquatico (ostacoli e manichino), corsa su strada e altre discipline. Seleziona il tipo di gara nel campo <em>Stile/Tipo</em> durante il setup.</p>
   </div>
 
+  </div><!-- /body-faq -->
+
 </div><!-- /content -->
 
 <footer>
-  <p>CronoPat &bull; Cronometro professionale per sport acquatici e atletica</p>
-  <p style="margin-top:6px">Sviluppato da <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contatto</a></p>
+  <p id="footer-1">CronoPat &bull; Cronometro professionale per sport acquatici e atletica</p>
+  <p id="footer-2" style="margin-top:6px">Sviluppato da <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contatto</a></p>
 </footer>
+
+<script>
+const _originals = {};
+const SECTIONS = ['start','db','setup','race','training','results','live','hidden','pro','faq'];
+
+const T = {
+  en: {
+    nav: {start:'Start',db:'Database',setup:'Race setup',race:'During race',training:'Training',results:'Results',live:'Live',hidden:'Hidden gestures',pro:'PRO',faq:'FAQ'},
+    hero_sub: 'Professional stopwatch for swimming, athletics and water sports.<br>This guide takes you from first installation to advanced use.',
+    badge_langs:'5 languages', badge_themes:'11 themes',
+    titles: {start:'First launch',db:'Athlete database',setup:'Race setup',race:'During the race',training:'Training mode',results:'Results & export',live:'CronoPat Live',hidden:'Hidden gestures',pro:'PRO version',faq:'FAQ'},
+    footer: ['CronoPat &bull; Professional timer for water sports and athletics','Developed by <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contact</a>'],
+    bodies: {
+      start: `<p>After installation, CronoPat starts with a <strong>free 7-day trial</strong> with all PRO features active. No registration required.</p>
+<h3>Recommended initial settings</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Go to <strong>Settings</strong> (gear icon at top) and choose your <strong>language</strong>: Italian, English, Spanish, French or Portuguese.</span></li>
+<li><span class="step-num">2</span><span>Choose your preferred <strong>theme</strong> — 11 themes available (2 free, rest with PRO).</span></li>
+<li><span class="step-num">3</span><span>Select your <strong>operator hand</strong> (right or left) to position the main buttons comfortably.</span></li>
+<li><span class="step-num">4</span><span>Choose the <strong>audio mode</strong>: electronic beep (default) or warmer WAV sound.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>14-day trial</strong>You can extend the free trial by 7 more days by leaving a review on the App Store / Play Store. The button appears in the PRO version panel.</div></div>`,
+
+      db: `<p>Before timing a race, load athletes into the database. You can do it manually, from CSV, or by syncing a Google Sheet.</p>
+<h3>Adding athletes manually</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Go to the <strong>Database</strong> tab (table icon at bottom).</span></li>
+<li><span class="step-num">2</span><span>Press <span class="btn-tag green">+ NEW</span> to open the entry form.</span></li>
+<li><span class="step-num">3</span><span>Fill in: <em>Name</em> (Surname Name), <em>Birth year</em>, <em>Category</em>, <em>Team</em>, <em>Gender</em>.</span></li>
+<li><span class="step-num">4</span><span>Press <strong>Save</strong>. The athlete appears immediately in the list.</span></li>
+</ul>
+<h3>Importing athletes from CSV</h3>
+<p>If you already have an athlete list in Excel or Google Sheet, export it as CSV and import it into CronoPat.</p>
+<ul class="steps">
+<li><span class="step-num">1</span><span>The CSV file must have columns: <code>ID;Name;Gender;Year;Category;Team</code></span></li>
+<li><span class="step-num">2</span><span>In the Database tab, <strong>long-press</strong> the import button for 1 second → the file picker opens.</span></li>
+<li><span class="step-num">3</span><span>Select the CSV file. Athletes are added or updated automatically.</span></li>
+</ul>
+<h3>Google Sheet sync</h3>
+<p>Ideal for club managers who update the database from PC: publish your Google Sheet as CSV and paste the link into CronoPat.</p>
+<ul class="steps">
+<li><span class="step-num">1</span><span>In Google Sheet: <em>File → Publish to web → CSV → Copy link</em>.</span></li>
+<li><span class="step-num">2</span><span>In CronoPat: Database → Settings → paste the link in the <em>Google Sheet URL</em> field.</span></li>
+<li><span class="step-num">3</span><span>Press <span class="btn-tag blue">SYNC</span> whenever you want to update.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Hidden gesture — Raw data preview</strong>Long-press the SYNC button for 1 second to see the raw data downloaded from Google Sheet before import. Useful to verify the format is correct.</div></div>
+<h3>Search and sort</h3>
+<p>In the database table you can:</p>
+<div class="grid">
+<div class="card"><div class="card-title">🔍 Live search</div><p>Type a name or team in the search field: the list filters in real time.</p></div>
+<div class="card"><div class="card-title">↕️ Sorting</div><p>Tap a column header to sort ascending, descending, or return to original order.</p></div>
+<div class="card"><div class="card-title">📈 Statistics</div><p>Press the chart icon next to an athlete to see their time history and trend.</p></div>
+<div class="card"><div class="card-title">✏️ Edit</div><p>Press the pencil to update an athlete's data at any time.</p></div>
+</div>`,
+
+      setup: `<p>Before each race, configure the details in the setup screen. Takes less than a minute.</p>
+<h3>Fields to fill in</h3>
+<table>
+<tr><th>Field</th><th>Description</th><th>Example</th></tr>
+<tr><td>Event name</td><td>The sports event</td><td>City of Verona Trophy</td></tr>
+<tr><td>Race name</td><td>The specific race</td><td>100m Freestyle</td></tr>
+<tr><td>Mode</td><td>Singles, Relay or Training</td><td>Singles</td></tr>
+<tr><td>Split distance</td><td>Every how many metres to record a split</td><td>50m</td></tr>
+<tr><td>Style / Type</td><td>Sport discipline</td><td>FR, BK, BR, FL…</td></tr>
+</table>
+<h3>Assigning athletes to lanes</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Press <span class="btn-tag green">+ HEAT</span> to add the first heat (add all heats if you have multiple).</span></li>
+<li><span class="step-num">2</span><span>Press <span class="btn-tag">+ ADD</span> to select an athlete from the database (search by name or team).</span></li>
+<li><span class="step-num">3</span><span>Tap the <strong>lane</strong> number next to the athlete to change it (cycles 1–9).</span></li>
+<li><span class="step-num">4</span><span>Tap the <strong>heat</strong> number to move the athlete to a different heat.</span></li>
+<li><span class="step-num">5</span><span>Press <span class="btn-tag">NEW</span> to add an athlete on the fly without database.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Hidden gesture — Loop heats mode</strong>Long-press the <span class="btn-tag">+ HEAT</span> button for about 1 second to activate <strong>loop mode</strong>. When active, the button turns coloured: at the end of the last heat CronoPat asks for the next race name and restarts automatically with the same athletes. Perfect for repeated races. Long-press again to deactivate.</div></div>`,
+
+      race: `<h3>Start</h3>
+<p>Two ways to start the timer:</p>
+<div class="grid">
+<div class="card"><div class="card-title">▶ Manual start</div><p>Press the large START button at the bottom. Timer starts immediately.</p></div>
+<div class="card"><div class="card-title">🔊 Auto start</div><p>Press AUTO START: the voice sequence "Get ready… Athletes… Set… GO!" plays with beeps and the timer starts automatically.</p></div>
+</div>
+<h3>Per-athlete buttons</h3>
+<p>Each athlete has their own row with three buttons:</p>
+<table>
+<tr><th>Button</th><th>Action</th></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Records an intermediate split. Every time the athlete touches the wall, press LAP.</td></tr>
+<tr><td><span class="btn-tag red">STOP</span></td><td>Records the finish and freezes the athlete's final time.</td></tr>
+<tr><td><span class="btn-tag">RST</span></td><td>Clears a single athlete's data (with confirmation).</td></tr>
+</table>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Hardware volume buttons (PRO)</strong>With PRO you can use the phone's physical volume buttons as LAP and START/STOP. Works with the screen off — useful if you keep the phone in your pocket or on a stand.</div></div>
+<h3>Managing multiple heats</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>When all athletes in a heat have finished, press <span class="btn-tag">END HEAT</span>. Results are saved.</span></li>
+<li><span class="step-num">2</span><span>Press <span class="btn-tag green">NEXT HEAT</span> to load the next heat's athletes.</span></li>
+<li><span class="step-num">3</span><span>Repeat for all heats. Afterwards you can view the combined ranking.</span></li>
+</ul>
+<h3>Relays</h3>
+<p>Select <strong>Relay</strong> mode in setup. Each team has up to 4 swimmers. When the first swimmer touches the wall, the timer automatically passes to the second — just press LAP at the changeover.</p>`,
+
+      training: `<p>Training mode is designed for sessions with multiple repetitions and rest periods. Each athlete has their own independent timer.</p>
+<h3>Training-specific buttons</h3>
+<table>
+<tr><th>Button</th><th>Action</th></tr>
+<tr><td><span class="btn-tag green">START</span></td><td>Starts the individual athlete's timer (each athlete starts at their own moment).</td></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Records an intermediate split during the repetition.</td></tr>
+<tr><td><span class="btn-tag yellow">REST</span></td><td>Marks the start of the rest period. Rest time is recorded separately.</td></tr>
+<tr><td><span class="btn-tag red">END</span></td><td>Ends the series for that athlete.</td></tr>
+</table>
+<h3>Automatic series analysis</h3>
+<p>CronoPat automatically recognises training patterns. In the results screen you'll see:</p>
+<ul class="steps">
+<li><span class="step-num">→</span><span>The detected pattern (e.g. <em>"4×50m Freestyle"</em>)</span></li>
+<li><span class="step-num">→</span><span>Average, best and worst times of the series</span></li>
+<li><span class="step-num">→</span><span>REST (recovery) times between repetitions</span></li>
+</ul>`,
+
+      results: `<p>At the end of each heat, results are saved automatically. You can view, export and share them at any time.</p>
+<h3>The three ranking views</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🥇 General ranking</div><p>All athletes sorted by final time, separated by gender (M and F).</p></div>
+<div class="card"><div class="card-title">📋 By category</div><p>Separate rankings for each category (Youth, Junior, Senior…).</p></div>
+<div class="card"><div class="card-title">📊 Detail</div><p>All intermediate splits for each athlete, with progressive and partial times.</p></div>
+<div class="card"><div class="card-title">✏️ Editor</div><p>Edit names or times directly in the results list in case of error.</p></div>
+</div>
+<h3>Data export</h3>
+<table>
+<tr><th>Format</th><th>Content</th><th>Typical use</th></tr>
+<tr><td>📄 PDF</td><td>General + category ranking + split detail</td><td>Official report, printing</td></tr>
+<tr><td>📊 CSV</td><td>Structured data with all splits</td><td>Meet management software, analysis</td></tr>
+<tr><td>📝 Report</td><td>Formatted text with ranking</td><td>WhatsApp, quick email</td></tr>
+</table>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Hidden gesture — Import results from CSV</strong>In the results screen, long-press the CSV export button for about 1 second. A file picker opens to <strong>import</strong> results from a previously exported CSV — useful to recover data or merge different sessions.</div></div>`,
+
+      live: `<p><strong>CronoPat Live</strong> broadcasts results in real time to any screen on the same Wi-Fi network: TV, tablet, projector, audience laptop. No internet required.</p>
+<h3>How to activate it</h3>
+<div class="live-step"><span class="live-num">1</span><span>Connect the phone and external screen to the <strong>same Wi-Fi network</strong> (or use the phone's hotspot).</span></div>
+<div class="live-step"><span class="live-num">2</span><span>In the app, press the <strong>LIVE</strong> toggle (switch at top). The app shows the IP address and a QR code.</span></div>
+<div class="live-step"><span class="live-num">3</span><span>On the external screen: open a browser and type the IP shown (e.g. <code>192.168.1.5:8080</code>), or <strong>scan the QR code</strong>.</span></div>
+<div class="live-step"><span class="live-num">4</span><span>Results appear automatically each time an athlete finishes. The page updates itself.</span></div>
+<h3>What's shown on screen</h3>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Unified race ranking, with podium highlighted in <span style="color:var(--gold)">gold</span>, <span style="color:var(--silver)">silver</span> and <span style="color:var(--bronze)">bronze</span>.</span></li>
+<li><span class="step-num">→</span><span>For each athlete: intermediate splits with F1-style colours — <strong>who was leading</strong> at each split (progressive) and <strong>who swam that segment fastest</strong> (partial) are shown in different colours.</span></li>
+<li><span class="step-num">→</span><span>New heats enter with an <strong>animation</strong> — rows slide in and podium medals appear with a bounce.</span></li>
+<li><span class="step-num">→</span><span><strong>∑ TOTAL</strong> button: shows the cumulative ranking of all races of the day.</span></li>
+<li><span class="step-num">→</span><span><strong>Tap an athlete</strong> to open their popup with all times of the day.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>First time on iOS?</strong>The first time you activate Live on iPhone, iOS asks for permission to use the local network. Press <strong>Allow</strong> — it is required for the server to work.</div></div>`,
+
+      hidden: `<p>CronoPat has some advanced functions accessible via <strong>long press</strong> (hold for about 1 second). The phone vibrates slightly to confirm.</p>
+<ul class="hidden-list">
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>+ HEAT → Loop mode</strong><p>Activates/deactivates loop heats mode. When active, the button turns coloured. At the end of the last heat, CronoPat automatically proposes a new race with the same athletes. Perfect for repeated race series.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>CSV export button → Import results</strong><p>Instead of exporting, opens the file picker to import a previously saved results CSV.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>SYNC (Google Sheet) → Raw preview</strong><p>Shows the raw data downloaded from Google Sheet before import. Useful to verify the format is correct.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>DB import button → Native file picker</strong><p>In the athlete database, long-pressing the import button opens the OS native file picker to select the CSV.</p></div></li>
+</ul>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Note</strong>Hidden gestures have no accidental effects: before important actions, CronoPat always asks for confirmation.</div></div>`,
+
+      pro: `<p>CronoPat is free with a 7-day trial (extendable to 14). PRO is a one-time purchase or monthly subscription.</p>
+<table class="pro-table">
+<tr><th>Feature</th><th>FREE</th><th>PRO</th></tr>
+<tr><td>Simultaneous lanes</td><td>1</td><td>up to 10</td></tr>
+<tr><td>Themes</td><td>2</td><td>11</td></tr>
+<tr><td>Hardware volume buttons</td><td>✗</td><td>✓</td></tr>
+<tr><td>All modes</td><td>✓</td><td>✓</td></tr>
+<tr><td>Athlete database</td><td>✓</td><td>✓</td></tr>
+<tr><td>PDF / CSV export</td><td>✓</td><td>✓</td></tr>
+<tr><td>CronoPat Live</td><td>✓</td><td>✓</td></tr>
+</table>
+<h3>Purchase options</h3>
+<div class="grid">
+<div class="card"><div class="card-title">💎 Permanent PRO</div><p>One-time payment — €17.99. CronoPat PRO forever on that device.</p></div>
+<div class="card"><div class="card-title">📅 PRO 30 days</div><p>Monthly subscription — €3.99. Ideal for those who use CronoPat only in certain periods.</p></div>
+</div>
+<div class="callout accent"><span class="callout-icon">🔄</span><div class="callout-body"><strong>Already purchased?</strong>If you change device or reinstall the app, press <strong>"Restore PRO"</strong> in settings to recover your purchase without paying again.</div></div>`,
+
+      faq: `<h3>Live won't connect — what do I do?</h3>
+<p>Make sure phone and screen are on the <strong>same Wi-Fi network</strong>. If using the phone's hotspot, connect the screen to the hotspot. On iPhone, at the first Live activation press <em>Allow</em> when the local network permission prompt appears.</p>
+<h3>I lost data after closing the app — why?</h3>
+<p>CronoPat saves state automatically after every action. If the app is force-closed by the OS at a critical moment, data from the last action might not be saved. For safety, don't leave the app while the stopwatch is running.</p>
+<h3>Can I use CronoPat without an athlete database?</h3>
+<p>Yes. Press <span class="btn-tag">NEW</span> in setup to add athletes on the fly with just a name, without preparing the database in advance.</p>
+<h3>How do I export results for the meet office?</h3>
+<p>Use the <strong>CSV</strong> button in the results screen. The generated file is compatible with major meet management software and includes all intermediate splits.</p>
+<h3>The beep can't be heard during the race — what to do?</h3>
+<p>Make sure volume is up and the phone is not in silent mode. On iPhone, verify the ringer (not just media volume) is active. If the problem persists, try changing the audio mode in settings (oscillator vs WAV file).</p>
+<h3>Can I time races for sports other than swimming?</h3>
+<p>Yes. CronoPat supports athletics, cycling, triathlon, lifesaving (obstacle and manikin), road running and other disciplines. Select the race type in the <em>Style/Type</em> field during setup.</p>`
+    }
+  },
+
+  es: {
+    nav: {start:'Inicio',db:'Base de datos',setup:'Config. carrera',race:'Durante carrera',training:'Entrenamiento',results:'Resultados',live:'Live',hidden:'Gestos ocultos',pro:'PRO',faq:'FAQ'},
+    hero_sub: 'Cronómetro profesional para natación, atletismo y deportes acuáticos.<br>Esta guía te acompaña desde la primera instalación hasta el uso avanzado.',
+    badge_langs:'5 idiomas', badge_themes:'11 temas',
+    titles: {start:'Primer inicio',db:'Base de datos de atletas',setup:'Configurar carrera',race:'Durante la carrera',training:'Modo entrenamiento',results:'Resultados y exportación',live:'CronoPat Live',hidden:'Gestos ocultos',pro:'Versión PRO',faq:'Preguntas frecuentes'},
+    footer: ['CronoPat &bull; Cronómetro profesional para deportes acuáticos y atletismo','Desarrollado por <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contacto</a>'],
+    bodies: {
+      start: `<p>Tras la instalación, CronoPat arranca con un <strong>período de prueba gratuito de 7 días</strong> con todas las funciones PRO activas. Sin necesidad de registro.</p>
+<h3>Configuración inicial recomendada</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Ve a <strong>Ajustes</strong> (icono engranaje arriba) y elige tu <strong>idioma</strong>: italiano, inglés, español, francés o portugués.</span></li>
+<li><span class="step-num">2</span><span>Elige el <strong>tema gráfico</strong> que prefieras — 11 temas disponibles (2 gratuitos, el resto con PRO).</span></li>
+<li><span class="step-num">3</span><span>Selecciona la <strong>mano del operador</strong> (derecha o izquierda) para posicionar los botones donde sea más cómodo.</span></li>
+<li><span class="step-num">4</span><span>Elige el <strong>modo de audio</strong>: pitido electrónico (predeterminado) o sonido más cálido desde archivo.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Prueba de 14 días</strong>Puedes ampliar el período de prueba 7 días más dejando una reseña en App Store / Play Store. El botón aparece en el panel de versión PRO.</div></div>`,
+
+      db: `<p>Antes de cronometrar una carrera, carga los atletas en la base de datos. Puedes hacerlo manualmente, desde CSV o sincronizando un Google Sheet.</p>
+<h3>Añadir atletas manualmente</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Ve a la pestaña <strong>Base de datos</strong> (icono tabla abajo).</span></li>
+<li><span class="step-num">2</span><span>Pulsa <span class="btn-tag green">+ NUEVO</span> para abrir el formulario.</span></li>
+<li><span class="step-num">3</span><span>Rellena: <em>Nombre</em> (Apellido Nombre), <em>Año de nacimiento</em>, <em>Categoría</em>, <em>Equipo</em>, <em>Sexo</em>.</span></li>
+<li><span class="step-num">4</span><span>Pulsa <strong>Guardar</strong>. El atleta aparece enseguida en la lista.</span></li>
+</ul>
+<h3>Importar atletas desde CSV</h3>
+<p>Si ya tienes una lista en Excel o Google Sheet, expórtala como CSV e impórtala en CronoPat.</p>
+<ul class="steps">
+<li><span class="step-num">1</span><span>El archivo CSV debe tener columnas: <code>ID;Nombre;Sexo;Año;Categoría;Equipo</code></span></li>
+<li><span class="step-num">2</span><span>En Base de datos, <strong>mantén pulsado</strong> el botón de importación 1 segundo → se abre el selector de archivos.</span></li>
+<li><span class="step-num">3</span><span>Selecciona el CSV. Los atletas se añaden o actualizan automáticamente.</span></li>
+</ul>
+<h3>Sincronización con Google Sheet</h3>
+<p>Ideal para gestores de club que actualizan la base de datos desde el PC.</p>
+<ul class="steps">
+<li><span class="step-num">1</span><span>En Google Sheet: <em>Archivo → Publicar en la web → CSV → Copiar enlace</em>.</span></li>
+<li><span class="step-num">2</span><span>En CronoPat: Base de datos → Ajustes → pega el enlace en el campo <em>Google Sheet URL</em>.</span></li>
+<li><span class="step-num">3</span><span>Pulsa <span class="btn-tag blue">SYNC</span> cada vez que quieras actualizar.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Vista previa de datos</strong>Mantén pulsado SYNC 1 segundo para ver los datos brutos descargados antes de importarlos. Útil para verificar el formato.</div></div>
+<h3>Buscar y ordenar</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🔍 Búsqueda en vivo</div><p>Escribe nombre o equipo: la lista se filtra en tiempo real.</p></div>
+<div class="card"><div class="card-title">↕️ Ordenación</div><p>Toca el encabezado de columna para ordenar ascendente, descendente o volver al orden original.</p></div>
+<div class="card"><div class="card-title">📈 Estadísticas</div><p>Pulsa el icono gráfico junto a un atleta para ver su historial de tiempos.</p></div>
+<div class="card"><div class="card-title">✏️ Editar</div><p>Pulsa el lápiz para actualizar los datos de un atleta.</p></div>
+</div>`,
+
+      setup: `<p>Antes de cada carrera, configura los detalles en la pantalla de ajustes. Tarda menos de un minuto.</p>
+<h3>Campos a rellenar</h3>
+<table>
+<tr><th>Campo</th><th>Descripción</th><th>Ejemplo</th></tr>
+<tr><td>Nombre evento</td><td>La competición deportiva</td><td>Trofeo Ciudad de Verona</td></tr>
+<tr><td>Nombre carrera</td><td>La carrera específica</td><td>100m Estilo Libre</td></tr>
+<tr><td>Modo</td><td>Individual, Relevos o Entrenamiento</td><td>Individual</td></tr>
+<tr><td>Distancia split</td><td>Cada cuántos metros registrar un parcial</td><td>50m</td></tr>
+<tr><td>Estilo / Tipo</td><td>Disciplina deportiva</td><td>CL, ES, BR, MA…</td></tr>
+</table>
+<h3>Asignar atletas a calles</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Pulsa <span class="btn-tag green">+ SERIE</span> para añadir la primera serie.</span></li>
+<li><span class="step-num">2</span><span>Pulsa <span class="btn-tag">+ AÑADIR</span> para seleccionar un atleta de la base de datos.</span></li>
+<li><span class="step-num">3</span><span>Toca el número de <strong>calle</strong> para cambiarlo (cicla 1–9).</span></li>
+<li><span class="step-num">4</span><span>Toca el número de <strong>serie</strong> para mover al atleta a otra serie.</span></li>
+<li><span class="step-num">5</span><span>Pulsa <span class="btn-tag">NUEVO</span> para añadir un atleta sin base de datos.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Modo ciclo de series</strong>Mantén pulsado <span class="btn-tag">+ SERIE</span> ~1 segundo para activar el <strong>modo ciclo</strong>. Cuando está activo, el botón cambia de color: al terminar la última serie, CronoPat propone automáticamente una nueva carrera con los mismos atletas.</div></div>`,
+
+      race: `<h3>Salida</h3>
+<p>Dos formas de iniciar el cronómetro:</p>
+<div class="grid">
+<div class="card"><div class="card-title">▶ Inicio manual</div><p>Pulsa el gran botón START. El cronómetro arranca de inmediato.</p></div>
+<div class="card"><div class="card-title">🔊 Inicio automático</div><p>Pulsa INICIO AUTOMÁTICO: la secuencia "Preparados… Atletas… A sus marcas… ¡YA!" con pitidos y el cronómetro arranca solo.</p></div>
+</div>
+<h3>Botones por atleta</h3>
+<table>
+<tr><th>Botón</th><th>Acción</th></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Registra un parcial. Cada vez que el atleta toca la pared, pulsa LAP.</td></tr>
+<tr><td><span class="btn-tag red">STOP</span></td><td>Registra la llegada y congela el tiempo final.</td></tr>
+<tr><td><span class="btn-tag">RST</span></td><td>Borra los datos del atleta (con confirmación).</td></tr>
+</table>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Botones de volumen físicos (PRO)</strong>Con PRO puedes usar los botones de volumen del teléfono como LAP y START/STOP. Funciona con la pantalla apagada.</div></div>
+<h3>Gestionar varias series</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Cuando todos los atletas han terminado, pulsa <span class="btn-tag">FIN SERIE</span>. Los resultados se guardan.</span></li>
+<li><span class="step-num">2</span><span>Pulsa <span class="btn-tag green">PRÓXIMA SERIE</span> para cargar los atletas de la siguiente.</span></li>
+<li><span class="step-num">3</span><span>Repite para todas las series. Al final puedes ver la clasificación unificada.</span></li>
+</ul>
+<h3>Relevos</h3>
+<p>Selecciona el modo <strong>Relevos</strong> en el ajuste. Cada equipo tiene hasta 4 nadadores. Al toque de pared del primer nadador, el cronómetro pasa automáticamente al segundo.</p>`,
+
+      training: `<p>El modo entrenamiento está diseñado para sesiones con varias repeticiones y recuperaciones. Cada atleta tiene su propio cronómetro independiente.</p>
+<h3>Botones específicos de entrenamiento</h3>
+<table>
+<tr><th>Botón</th><th>Acción</th></tr>
+<tr><td><span class="btn-tag green">START</span></td><td>Inicia el cronómetro individual del atleta.</td></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Registra un parcial durante la repetición.</td></tr>
+<tr><td><span class="btn-tag yellow">REST</span></td><td>Marca el inicio de la recuperación. El tiempo de descanso se registra por separado.</td></tr>
+<tr><td><span class="btn-tag red">FIN</span></td><td>Termina la serie para ese atleta.</td></tr>
+</table>
+<h3>Análisis automático de series</h3>
+<p>CronoPat reconoce automáticamente los patrones de entrenamiento. En resultados verás:</p>
+<ul class="steps">
+<li><span class="step-num">→</span><span>El patrón detectado (p. ej. <em>"4×50m Estilo Libre"</em>)</span></li>
+<li><span class="step-num">→</span><span>Media, mejor y peor tiempo de la serie</span></li>
+<li><span class="step-num">→</span><span>Tiempos de recuperación (REST) entre repeticiones</span></li>
+</ul>`,
+
+      results: `<p>Al final de cada serie, los resultados se guardan automáticamente. Puedes verlos, exportarlos y compartirlos en cualquier momento.</p>
+<h3>Las tres vistas de clasificación</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🥇 Clasificación general</div><p>Todos los atletas ordenados por tiempo final, separados por sexo (M y F).</p></div>
+<div class="card"><div class="card-title">📋 Por categoría</div><p>Clasificaciones separadas por cada categoría.</p></div>
+<div class="card"><div class="card-title">📊 Detalle</div><p>Todos los parciales por atleta, con tiempos progresivos y parciales.</p></div>
+<div class="card"><div class="card-title">✏️ Editor</div><p>Edita nombres o tiempos directamente en la lista de resultados.</p></div>
+</div>
+<h3>Exportación de datos</h3>
+<table>
+<tr><th>Formato</th><th>Contenido</th><th>Uso típico</th></tr>
+<tr><td>📄 PDF</td><td>Clasificación general + categoría + detalle parciales</td><td>Acta oficial, impresión</td></tr>
+<tr><td>📊 CSV</td><td>Datos estructurados con todos los splits</td><td>Software de secretaría, análisis</td></tr>
+<tr><td>📝 Informe</td><td>Texto formateado con clasificación</td><td>WhatsApp, email rápido</td></tr>
+</table>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Importar resultados desde CSV</strong>En resultados, mantén pulsado el botón de exportación CSV ~1 segundo. Se abre el selector para <strong>importar</strong> un CSV exportado anteriormente.</div></div>`,
+
+      live: `<p><strong>CronoPat Live</strong> transmite resultados en tiempo real a cualquier pantalla en la misma red Wi-Fi: TV, tablet, proyector, portátil del público. Sin internet.</p>
+<h3>Cómo activarlo</h3>
+<div class="live-step"><span class="live-num">1</span><span>Conecta el teléfono y la pantalla externa a la <strong>misma red Wi-Fi</strong> (o usa el hotspot del teléfono).</span></div>
+<div class="live-step"><span class="live-num">2</span><span>En la app, pulsa el interruptor <strong>LIVE</strong> (arriba). La app muestra la IP y un código QR.</span></div>
+<div class="live-step"><span class="live-num">3</span><span>En la pantalla externa: abre el navegador y escribe la IP mostrada (p. ej. <code>192.168.1.5:8080</code>), o <strong>escanea el QR</strong>.</span></div>
+<div class="live-step"><span class="live-num">4</span><span>Los resultados aparecen automáticamente cada vez que un atleta termina. La página se actualiza sola.</span></div>
+<h3>Qué se ve en pantalla</h3>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Clasificación unificada con podio en <span style="color:var(--gold)">oro</span>, <span style="color:var(--silver)">plata</span> y <span style="color:var(--bronze)">bronce</span>.</span></li>
+<li><span class="step-num">→</span><span>Splits con colores estilo F1 — quién iba en cabeza (progresivo) y quién fue más rápido en ese tramo (parcial).</span></li>
+<li><span class="step-num">→</span><span>Las nuevas series entran con <strong>animación</strong> — filas que se deslizan y medallas del podio con rebote.</span></li>
+<li><span class="step-num">→</span><span>Botón <strong>∑ TOTAL</strong>: clasificación acumulativa de todas las carreras del día.</span></li>
+<li><span class="step-num">→</span><span><strong>Toca un atleta</strong> para ver su popup con todos los tiempos del día.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>¿Primera vez en iOS?</strong>La primera vez que actives Live en iPhone, iOS solicita permiso de red local. Pulsa <strong>Permitir</strong>.</div></div>`,
+
+      hidden: `<p>CronoPat tiene funciones avanzadas accesibles mediante <strong>pulsación prolongada</strong> (~1 segundo). El teléfono vibra levemente para confirmar.</p>
+<ul class="hidden-list">
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>+ SERIE → Modo ciclo</strong><p>Activa/desactiva el modo ciclo de series. Cuando está activo, el botón se colorea. Al terminar la última serie, CronoPat propone automáticamente una nueva carrera con los mismos atletas.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>Botón exportar CSV → Importar resultados</strong><p>En lugar de exportar, abre el selector para importar un CSV guardado anteriormente.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>SYNC (Google Sheet) → Vista previa</strong><p>Muestra los datos brutos descargados antes de importarlos.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>Botón importar BD → Selector nativo</strong><p>Abre directamente el selector de archivos nativo del sistema operativo.</p></div></li>
+</ul>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Nota</strong>Los gestos ocultos no tienen efectos accidentales: antes de acciones importantes, CronoPat siempre pide confirmación.</div></div>`,
+
+      pro: `<p>CronoPat es gratuita con prueba de 7 días (ampliable a 14). La versión PRO se compra una sola vez o con suscripción mensual.</p>
+<table class="pro-table">
+<tr><th>Función</th><th>FREE</th><th>PRO</th></tr>
+<tr><td>Calles simultáneas</td><td>1</td><td>hasta 10</td></tr>
+<tr><td>Temas gráficos</td><td>2</td><td>11</td></tr>
+<tr><td>Botones volumen físicos</td><td>✗</td><td>✓</td></tr>
+<tr><td>Todos los modos</td><td>✓</td><td>✓</td></tr>
+<tr><td>Base de datos atletas</td><td>✓</td><td>✓</td></tr>
+<tr><td>Exportar PDF / CSV</td><td>✓</td><td>✓</td></tr>
+<tr><td>CronoPat Live</td><td>✓</td><td>✓</td></tr>
+</table>
+<h3>Opciones de compra</h3>
+<div class="grid">
+<div class="card"><div class="card-title">💎 PRO permanente</div><p>Pago único — 17,99 €. CronoPat PRO para siempre en ese dispositivo.</p></div>
+<div class="card"><div class="card-title">📅 PRO 30 días</div><p>Suscripción mensual — 3,99 €. Ideal para quienes usan CronoPat solo en ciertos períodos.</p></div>
+</div>
+<div class="callout accent"><span class="callout-icon">🔄</span><div class="callout-body"><strong>¿Ya compraste?</strong>Si cambias de dispositivo o reinstala la app, pulsa <strong>"Restaurar PRO"</strong> en ajustes para recuperar tu compra sin volver a pagar.</div></div>`,
+
+      faq: `<h3>Live no conecta — ¿qué hago?</h3>
+<p>Asegúrate de que teléfono y pantalla están en la <strong>misma red Wi-Fi</strong>. En iPhone, la primera vez pulsa <em>Permitir</em> cuando aparezca el permiso de red local.</p>
+<h3>Perdí datos al cerrar la app — ¿por qué?</h3>
+<p>CronoPat guarda el estado automáticamente tras cada acción. Si el sistema cierra la app a la fuerza en un momento crítico, los datos de la última acción podrían no guardarse. No salgas de la app mientras el cronómetro esté en marcha.</p>
+<h3>¿Puedo usar CronoPat sin base de datos?</h3>
+<p>Sí. Pulsa <span class="btn-tag">NUEVO</span> en el ajuste para añadir atletas al vuelo solo con el nombre.</p>
+<h3>¿Cómo exporto resultados para secretaría?</h3>
+<p>Usa el botón <strong>CSV</strong> en la pantalla de resultados. El archivo generado es compatible con los principales programas de secretaría e incluye todos los parciales.</p>
+<h3>No se oye el pitido durante la carrera — ¿qué hacer?</h3>
+<p>Asegúrate de que el volumen está subido y el teléfono no está en silencio. En iPhone, verifica que el tono de llamada esté activo. Si persiste, prueba a cambiar el modo de audio en ajustes.</p>
+<h3>¿Puedo cronometrar carreras en disciplinas distintas a la natación?</h3>
+<p>Sí. CronoPat soporta atletismo, ciclismo, triatlón, salvamento acuático, carrera en carretera y otras disciplinas.</p>`
+    }
+  },
+
+  fr: {
+    nav: {start:'Démarrage',db:'Base de données',setup:'Config. course',race:'Pendant course',training:'Entraînement',results:'Résultats',live:'Live',hidden:'Gestes cachés',pro:'PRO',faq:'FAQ'},
+    hero_sub: 'Chronomètre professionnel pour la natation, l\'athlétisme et les sports aquatiques.<br>Ce guide vous accompagne de la première installation à l\'usage avancé.',
+    badge_langs:'5 langues', badge_themes:'11 thèmes',
+    titles: {start:'Premier lancement',db:'Base de données athlètes',setup:'Configurer une course',race:'Pendant la course',training:'Mode entraînement',results:'Résultats et export',live:'CronoPat Live',hidden:'Gestes cachés',pro:'Version PRO',faq:'Questions fréquentes'},
+    footer: ['CronoPat &bull; Chronomètre professionnel pour sports aquatiques et athlétisme','Développé par <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contact</a>'],
+    bodies: {
+      start: `<p>Après l'installation, CronoPat démarre avec un <strong>essai gratuit de 7 jours</strong> avec toutes les fonctions PRO actives. Sans inscription.</p>
+<h3>Réglages initiaux recommandés</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Allez dans <strong>Réglages</strong> (icône engrenage en haut) et choisissez votre <strong>langue</strong> : italien, anglais, espagnol, français ou portugais.</span></li>
+<li><span class="step-num">2</span><span>Choisissez le <strong>thème graphique</strong> — 11 thèmes disponibles (2 gratuits, les autres avec PRO).</span></li>
+<li><span class="step-num">3</span><span>Sélectionnez la <strong>main opérateur</strong> (droite ou gauche) pour positionner les boutons confortablement.</span></li>
+<li><span class="step-num">4</span><span>Choisissez le <strong>mode audio</strong> : bip électronique (défaut) ou son plus chaleureux depuis un fichier.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Essai de 14 jours</strong>Vous pouvez prolonger l'essai de 7 jours supplémentaires en laissant un avis sur l'App Store / Play Store. Le bouton apparaît dans le panneau version PRO.</div></div>`,
+
+      db: `<p>Avant de chronométrer une course, chargez les athlètes dans la base de données. Vous pouvez le faire manuellement, depuis un CSV ou en synchronisant un Google Sheet.</p>
+<h3>Ajouter des athlètes manuellement</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Allez dans l'onglet <strong>Base de données</strong> (icône tableau en bas).</span></li>
+<li><span class="step-num">2</span><span>Appuyez sur <span class="btn-tag green">+ NOUVEAU</span> pour ouvrir le formulaire.</span></li>
+<li><span class="step-num">3</span><span>Remplissez : <em>Nom</em> (Nom Prénom), <em>Année de naissance</em>, <em>Catégorie</em>, <em>Équipe</em>, <em>Sexe</em>.</span></li>
+<li><span class="step-num">4</span><span>Appuyez sur <strong>Enregistrer</strong>. L'athlète apparaît immédiatement dans la liste.</span></li>
+</ul>
+<h3>Importer des athlètes depuis CSV</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Le fichier CSV doit avoir les colonnes : <code>ID;Nom;Sexe;Année;Catégorie;Équipe</code></span></li>
+<li><span class="step-num">2</span><span>Dans Base de données, <strong>appuyez longuement</strong> sur le bouton d'importation 1 seconde → le sélecteur de fichiers s'ouvre.</span></li>
+<li><span class="step-num">3</span><span>Sélectionnez le CSV. Les athlètes sont ajoutés ou mis à jour automatiquement.</span></li>
+</ul>
+<h3>Synchronisation Google Sheet</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Dans Google Sheet : <em>Fichier → Publier sur le web → CSV → Copier le lien</em>.</span></li>
+<li><span class="step-num">2</span><span>Dans CronoPat : Base de données → Réglages → collez le lien dans <em>Google Sheet URL</em>.</span></li>
+<li><span class="step-num">3</span><span>Appuyez sur <span class="btn-tag blue">SYNC</span> pour mettre à jour.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Geste caché — Aperçu des données brutes</strong>Maintenez SYNC appuyé 1 seconde pour voir les données brutes avant importation.</div></div>
+<h3>Rechercher et trier</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🔍 Recherche en direct</div><p>Tapez un nom ou une équipe : la liste se filtre en temps réel.</p></div>
+<div class="card"><div class="card-title">↕️ Tri</div><p>Touchez un en-tête de colonne pour trier croissant, décroissant ou revenir à l'ordre initial.</p></div>
+<div class="card"><div class="card-title">📈 Statistiques</div><p>Appuyez sur l'icône graphique à côté d'un athlète pour voir son historique.</p></div>
+<div class="card"><div class="card-title">✏️ Modifier</div><p>Appuyez sur le crayon pour mettre à jour les données d'un athlète.</p></div>
+</div>`,
+
+      setup: `<p>Avant chaque course, configurez les détails dans l'écran de réglage. Cela prend moins d'une minute.</p>
+<h3>Champs à remplir</h3>
+<table>
+<tr><th>Champ</th><th>Description</th><th>Exemple</th></tr>
+<tr><td>Nom événement</td><td>La compétition sportive</td><td>Trophée Ville de Vérone</td></tr>
+<tr><td>Nom course</td><td>La course spécifique</td><td>100m Nage Libre</td></tr>
+<tr><td>Mode</td><td>Individuel, Relais ou Entraînement</td><td>Individuel</td></tr>
+<tr><td>Distance split</td><td>Tous les combien de mètres enregistrer un passage</td><td>50m</td></tr>
+<tr><td>Style / Type</td><td>Discipline sportive</td><td>NL, DO, BR, PA…</td></tr>
+</table>
+<h3>Assigner les athlètes aux couloirs</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Appuyez sur <span class="btn-tag green">+ SÉRIE</span> pour ajouter la première série.</span></li>
+<li><span class="step-num">2</span><span>Appuyez sur <span class="btn-tag">+ AJOUTER</span> pour sélectionner un athlète.</span></li>
+<li><span class="step-num">3</span><span>Touchez le numéro de <strong>couloir</strong> pour le modifier (cycle 1–9).</span></li>
+<li><span class="step-num">4</span><span>Touchez le numéro de <strong>série</strong> pour déplacer l'athlète.</span></li>
+<li><span class="step-num">5</span><span>Appuyez sur <span class="btn-tag">NOUVEAU</span> pour ajouter un athlète sans base de données.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Geste caché — Mode cycle de séries</strong>Maintenez <span class="btn-tag">+ SÉRIE</span> ~1 seconde pour activer le <strong>mode cycle</strong>. Quand il est actif, le bouton change de couleur : à la fin de la dernière série, CronoPat propose automatiquement une nouvelle course avec les mêmes athlètes.</div></div>`,
+
+      race: `<h3>Départ</h3>
+<p>Deux façons de démarrer le chronomètre :</p>
+<div class="grid">
+<div class="card"><div class="card-title">▶ Départ manuel</div><p>Appuyez sur le grand bouton START. Le chronomètre démarre immédiatement.</p></div>
+<div class="card"><div class="card-title">🔊 Départ automatique</div><p>Appuyez sur DÉPART AUTO : la séquence "Prêts… Athlètes… À vos marques… PARTEZ !" avec bips et le chrono démarre seul.</p></div>
+</div>
+<h3>Boutons par athlète</h3>
+<table>
+<tr><th>Bouton</th><th>Action</th></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Enregistre un passage intermédiaire. À chaque touche du mur, appuyez sur LAP.</td></tr>
+<tr><td><span class="btn-tag red">STOP</span></td><td>Enregistre l'arrivée et fige le temps final.</td></tr>
+<tr><td><span class="btn-tag">RST</span></td><td>Efface les données de l'athlète (avec confirmation).</td></tr>
+</table>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Boutons de volume physiques (PRO)</strong>Avec PRO, utilisez les boutons volume du téléphone comme LAP et START/STOP. Fonctionne écran éteint.</div></div>
+<h3>Gérer plusieurs séries</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Quand tous ont fini, appuyez sur <span class="btn-tag">FIN SÉRIE</span>. Les résultats sont sauvegardés.</span></li>
+<li><span class="step-num">2</span><span>Appuyez sur <span class="btn-tag green">SÉRIE SUIVANTE</span> pour charger les athlètes suivants.</span></li>
+<li><span class="step-num">3</span><span>Répétez pour toutes les séries. Ensuite vous pouvez voir le classement unifié.</span></li>
+</ul>
+<h3>Relais</h3>
+<p>Sélectionnez le mode <strong>Relais</strong> dans le réglage. Chaque équipe a jusqu'à 4 nageurs. Au toucher du mur du premier nageur, le chronomètre passe automatiquement au suivant.</p>`,
+
+      training: `<p>Le mode entraînement est conçu pour les séances avec plusieurs répétitions et récupérations. Chaque athlète a son propre chronomètre indépendant.</p>
+<h3>Boutons spécifiques à l'entraînement</h3>
+<table>
+<tr><th>Bouton</th><th>Action</th></tr>
+<tr><td><span class="btn-tag green">START</span></td><td>Démarre le chronomètre individuel de l'athlète.</td></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Enregistre un passage intermédiaire pendant la répétition.</td></tr>
+<tr><td><span class="btn-tag yellow">REST</span></td><td>Marque le début de la récupération. Le temps de repos est enregistré séparément.</td></tr>
+<tr><td><span class="btn-tag red">FIN</span></td><td>Termine la série pour cet athlète.</td></tr>
+</table>
+<h3>Analyse automatique des séries</h3>
+<p>CronoPat reconnaît automatiquement les schémas d'entraînement. Dans les résultats vous verrez :</p>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Le schéma détecté (ex. <em>"4×50m Nage Libre"</em>)</span></li>
+<li><span class="step-num">→</span><span>Moyenne, meilleur et pire temps de la série</span></li>
+<li><span class="step-num">→</span><span>Les temps de récupération (REST) entre les répétitions</span></li>
+</ul>`,
+
+      results: `<p>À la fin de chaque série, les résultats sont sauvegardés automatiquement. Vous pouvez les consulter, les exporter et les partager à tout moment.</p>
+<h3>Les trois vues du classement</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🥇 Classement général</div><p>Tous les athlètes triés par temps final, séparés par sexe (M et F).</p></div>
+<div class="card"><div class="card-title">📋 Par catégorie</div><p>Classements séparés par catégorie.</p></div>
+<div class="card"><div class="card-title">📊 Détail</div><p>Tous les passages intermédiaires par athlète.</p></div>
+<div class="card"><div class="card-title">✏️ Éditeur</div><p>Modifiez noms ou temps directement dans la liste des résultats.</p></div>
+</div>
+<h3>Export des données</h3>
+<table>
+<tr><th>Format</th><th>Contenu</th><th>Usage typique</th></tr>
+<tr><td>📄 PDF</td><td>Classement général + catégorie + détail passages</td><td>Procès-verbal officiel, impression</td></tr>
+<tr><td>📊 CSV</td><td>Données structurées avec tous les splits</td><td>Logiciel de secrétariat, analyse</td></tr>
+<tr><td>📝 Rapport</td><td>Texte formaté avec classement</td><td>WhatsApp, e-mail rapide</td></tr>
+</table>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Geste caché — Importer des résultats depuis CSV</strong>Dans les résultats, maintenez le bouton d'export CSV ~1 seconde. Un sélecteur s'ouvre pour <strong>importer</strong> un CSV exporté précédemment.</div></div>`,
+
+      live: `<p><strong>CronoPat Live</strong> diffuse les résultats en temps réel sur tout écran connecté au même réseau Wi-Fi : TV, tablette, projecteur, ordinateur du public. Sans internet.</p>
+<h3>Comment l'activer</h3>
+<div class="live-step"><span class="live-num">1</span><span>Connectez le téléphone et l'écran externe au <strong>même réseau Wi-Fi</strong> (ou utilisez le hotspot du téléphone).</span></div>
+<div class="live-step"><span class="live-num">2</span><span>Dans l'app, appuyez sur le bouton <strong>LIVE</strong> (en haut). L'app affiche l'adresse IP et un QR code.</span></div>
+<div class="live-step"><span class="live-num">3</span><span>Sur l'écran externe : ouvrez un navigateur et tapez l'IP affichée (ex. <code>192.168.1.5:8080</code>), ou <strong>scannez le QR code</strong>.</span></div>
+<div class="live-step"><span class="live-num">4</span><span>Les résultats apparaissent automatiquement à chaque fois qu'un athlète termine. La page se met à jour seule.</span></div>
+<h3>Ce qu'on voit à l'écran</h3>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Classement unifié avec podium en <span style="color:var(--gold)">or</span>, <span style="color:var(--silver)">argent</span> et <span style="color:var(--bronze)">bronze</span>.</span></li>
+<li><span class="step-num">→</span><span>Splits avec couleurs style F1 — qui était en tête (progressif) et qui a nagé ce segment le plus vite (partiel).</span></li>
+<li><span class="step-num">→</span><span>Les nouvelles séries entrent avec une <strong>animation</strong> — lignes glissantes et médailles avec rebond.</span></li>
+<li><span class="step-num">→</span><span>Bouton <strong>∑ TOTAL</strong> : classement cumulatif de toutes les courses de la journée.</span></li>
+<li><span class="step-num">→</span><span><strong>Touchez un athlète</strong> pour voir sa popup avec tous ses temps de la journée.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Première fois sur iOS ?</strong>La première fois que vous activez Live sur iPhone, iOS demande l'autorisation réseau local. Appuyez sur <strong>Autoriser</strong>.</div></div>`,
+
+      hidden: `<p>CronoPat dispose de fonctions avancées accessibles par <strong>appui long</strong> (~1 seconde). Le téléphone vibre légèrement pour confirmer.</p>
+<ul class="hidden-list">
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>+ SÉRIE → Mode cycle</strong><p>Active/désactive le mode cycle de séries. Quand il est actif, le bouton devient coloré. En fin de dernière série, CronoPat propose automatiquement une nouvelle course avec les mêmes athlètes.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>Bouton export CSV → Importer résultats</strong><p>Au lieu d'exporter, ouvre le sélecteur pour importer un CSV précédemment sauvegardé.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>SYNC (Google Sheet) → Aperçu brut</strong><p>Affiche les données brutes téléchargées avant l'importation.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>Bouton import BDD → Sélecteur natif</strong><p>Ouvre directement le sélecteur de fichiers natif du système.</p></div></li>
+</ul>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Note</strong>Les gestes cachés n'ont pas d'effets accidentels : avant les actions importantes, CronoPat demande toujours confirmation.</div></div>`,
+
+      pro: `<p>CronoPat est gratuite avec un essai de 7 jours (prolongeable à 14). La version PRO s'achète une seule fois ou par abonnement mensuel.</p>
+<table class="pro-table">
+<tr><th>Fonction</th><th>FREE</th><th>PRO</th></tr>
+<tr><td>Couloirs simultanés</td><td>1</td><td>jusqu'à 10</td></tr>
+<tr><td>Thèmes graphiques</td><td>2</td><td>11</td></tr>
+<tr><td>Boutons volume physiques</td><td>✗</td><td>✓</td></tr>
+<tr><td>Tous les modes</td><td>✓</td><td>✓</td></tr>
+<tr><td>Base de données athlètes</td><td>✓</td><td>✓</td></tr>
+<tr><td>Export PDF / CSV</td><td>✓</td><td>✓</td></tr>
+<tr><td>CronoPat Live</td><td>✓</td><td>✓</td></tr>
+</table>
+<h3>Options d'achat</h3>
+<div class="grid">
+<div class="card"><div class="card-title">💎 PRO permanent</div><p>Paiement unique — 17,99 €. CronoPat PRO pour toujours sur cet appareil.</p></div>
+<div class="card"><div class="card-title">📅 PRO 30 jours</div><p>Abonnement mensuel — 3,99 €. Idéal pour ceux qui utilisent CronoPat seulement en certaines périodes.</p></div>
+</div>
+<div class="callout accent"><span class="callout-icon">🔄</span><div class="callout-body"><strong>Déjà acheté ?</strong>Si vous changez d'appareil ou réinstallez l'app, appuyez sur <strong>"Restaurer PRO"</strong> dans les réglages pour récupérer votre achat sans repayer.</div></div>`,
+
+      faq: `<h3>Live ne se connecte pas — que faire ?</h3>
+<p>Assurez-vous que téléphone et écran sont sur le <strong>même réseau Wi-Fi</strong>. Sur iPhone, la première fois appuyez sur <em>Autoriser</em> quand la demande d'autorisation réseau local apparaît.</p>
+<h3>J'ai perdu des données après avoir fermé l'app — pourquoi ?</h3>
+<p>CronoPat sauvegarde l'état automatiquement après chaque action. Si le système ferme l'app de force à un moment critique, les données de la dernière action pourraient ne pas être sauvegardées. Ne quittez pas l'app pendant que le chronomètre tourne.</p>
+<h3>Puis-je utiliser CronoPat sans base de données ?</h3>
+<p>Oui. Appuyez sur <span class="btn-tag">NOUVEAU</span> dans le réglage pour ajouter des athlètes à la volée avec juste un nom.</p>
+<h3>Comment exporter les résultats pour le secrétariat ?</h3>
+<p>Utilisez le bouton <strong>CSV</strong> dans l'écran des résultats. Le fichier généré est compatible avec les principaux logiciels de secrétariat et inclut tous les passages intermédiaires.</p>
+<h3>Le bip ne s'entend pas pendant la course — que faire ?</h3>
+<p>Vérifiez que le volume est monté et que le téléphone n'est pas en mode silencieux. Sur iPhone, vérifiez que la sonnerie est active. Si le problème persiste, essayez de changer le mode audio dans les réglages.</p>
+<h3>Puis-je chronométrer des courses dans des disciplines autres que la natation ?</h3>
+<p>Oui. CronoPat supporte l'athlétisme, le cyclisme, le triathlon, le sauvetage aquatique, la course sur route et d'autres disciplines.</p>`
+    }
+  },
+
+  pt: {
+    nav: {start:'Início',db:'Base de dados',setup:'Config. corrida',race:'Durante corrida',training:'Treino',results:'Resultados',live:'Live',hidden:'Gestos ocultos',pro:'PRO',faq:'FAQ'},
+    hero_sub: 'Cronómetro profissional para natação, atletismo e desportos aquáticos.<br>Este guia acompanha-te desde a primeira instalação até ao uso avançado.',
+    badge_langs:'5 idiomas', badge_themes:'11 temas',
+    titles: {start:'Primeiro arranque',db:'Base de dados de atletas',setup:'Configurar corrida',race:'Durante a corrida',training:'Modo treino',results:'Resultados e exportação',live:'CronoPat Live',hidden:'Gestos ocultos',pro:'Versão PRO',faq:'Perguntas frequentes'},
+    footer: ['CronoPat &bull; Cronómetro profissional para desportos aquáticos e atletismo','Desenvolvido por <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contato</a>'],
+    bodies: {
+      start: `<p>Após a instalação, o CronoPat arranca com um <strong>período de teste gratuito de 7 dias</strong> com todas as funções PRO ativas. Sem registo necessário.</p>
+<h3>Configurações iniciais recomendadas</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Vai a <strong>Definições</strong> (ícone de engrenagem no topo) e escolhe o teu <strong>idioma</strong>: italiano, inglês, espanhol, francês ou português.</span></li>
+<li><span class="step-num">2</span><span>Escolhe o <strong>tema gráfico</strong> — 11 temas disponíveis (2 gratuitos, os restantes com PRO).</span></li>
+<li><span class="step-num">3</span><span>Seleciona a <strong>mão do operador</strong> (direita ou esquerda) para posicionar os botões confortavelmente.</span></li>
+<li><span class="step-num">4</span><span>Escolhe o <strong>modo de áudio</strong>: bip eletrónico (predefinição) ou som mais quente a partir de ficheiro.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Teste de 14 dias</strong>Podes prolongar o período de teste 7 dias adicionais deixando uma avaliação na App Store / Play Store. O botão aparece no painel da versão PRO.</div></div>`,
+
+      db: `<p>Antes de cronometrar uma corrida, carrega os atletas na base de dados. Podes fazê-lo manualmente, a partir de CSV ou sincronizando um Google Sheet.</p>
+<h3>Adicionar atletas manualmente</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Vai ao separador <strong>Base de dados</strong> (ícone de tabela em baixo).</span></li>
+<li><span class="step-num">2</span><span>Prime <span class="btn-tag green">+ NOVO</span> para abrir o formulário.</span></li>
+<li><span class="step-num">3</span><span>Preenche: <em>Nome</em> (Apelido Nome), <em>Ano de nascimento</em>, <em>Categoria</em>, <em>Equipa</em>, <em>Sexo</em>.</span></li>
+<li><span class="step-num">4</span><span>Prime <strong>Guardar</strong>. O atleta aparece imediatamente na lista.</span></li>
+</ul>
+<h3>Importar atletas de CSV</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>O ficheiro CSV deve ter colunas: <code>ID;Nome;Sexo;Ano;Categoria;Equipa</code></span></li>
+<li><span class="step-num">2</span><span>Na Base de dados, <strong>mantém premido</strong> o botão de importação 1 segundo → o seletor de ficheiros abre-se.</span></li>
+<li><span class="step-num">3</span><span>Seleciona o CSV. Os atletas são adicionados ou atualizados automaticamente.</span></li>
+</ul>
+<h3>Sincronização Google Sheet</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>No Google Sheet: <em>Ficheiro → Publicar na web → CSV → Copiar link</em>.</span></li>
+<li><span class="step-num">2</span><span>No CronoPat: Base de dados → Definições → cola o link no campo <em>Google Sheet URL</em>.</span></li>
+<li><span class="step-num">3</span><span>Prime <span class="btn-tag blue">SYNC</span> sempre que quiseres atualizar.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Pré-visualização de dados brutos</strong>Mantém SYNC premido 1 segundo para ver os dados brutos descarregados antes de importar.</div></div>
+<h3>Pesquisar e ordenar</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🔍 Pesquisa em tempo real</div><p>Escreve nome ou equipa: a lista filtra em tempo real.</p></div>
+<div class="card"><div class="card-title">↕️ Ordenação</div><p>Toca no cabeçalho de coluna para ordenar crescente, decrescente ou voltar à ordem original.</p></div>
+<div class="card"><div class="card-title">📈 Estatísticas</div><p>Prime o ícone de gráfico junto a um atleta para ver o seu histórico de tempos.</p></div>
+<div class="card"><div class="card-title">✏️ Editar</div><p>Prime o lápis para atualizar os dados de um atleta.</p></div>
+</div>`,
+
+      setup: `<p>Antes de cada corrida, configura os detalhes no ecrã de configuração. Demora menos de um minuto.</p>
+<h3>Campos a preencher</h3>
+<table>
+<tr><th>Campo</th><th>Descrição</th><th>Exemplo</th></tr>
+<tr><td>Nome evento</td><td>A competição desportiva</td><td>Troféu Cidade de Verona</td></tr>
+<tr><td>Nome corrida</td><td>A corrida específica</td><td>100m Livres</td></tr>
+<tr><td>Modo</td><td>Individual, Estafetas ou Treino</td><td>Individual</td></tr>
+<tr><td>Distância split</td><td>De quantos em quantos metros registar uma passagem</td><td>50m</td></tr>
+<tr><td>Estilo / Tipo</td><td>Disciplina desportiva</td><td>CL, CO, BR, MP…</td></tr>
+</table>
+<h3>Atribuir atletas às pistas</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Prime <span class="btn-tag green">+ SÉRIE</span> para adicionar a primeira série.</span></li>
+<li><span class="step-num">2</span><span>Prime <span class="btn-tag">+ ADICIONAR</span> para selecionar um atleta da base de dados.</span></li>
+<li><span class="step-num">3</span><span>Toca no número de <strong>pista</strong> para alterá-lo (cicla 1–9).</span></li>
+<li><span class="step-num">4</span><span>Toca no número de <strong>série</strong> para mover o atleta para outra série.</span></li>
+<li><span class="step-num">5</span><span>Prime <span class="btn-tag">NOVO</span> para adicionar um atleta sem base de dados.</span></li>
+</ul>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Modo ciclo de séries</strong>Mantém premido <span class="btn-tag">+ SÉRIE</span> ~1 segundo para ativar o <strong>modo ciclo</strong>. Quando ativo, o botão fica colorido: no fim da última série, o CronoPat propõe automaticamente uma nova corrida com os mesmos atletas.</div></div>`,
+
+      race: `<h3>Partida</h3>
+<p>Duas formas de iniciar o cronómetro:</p>
+<div class="grid">
+<div class="card"><div class="card-title">▶ Início manual</div><p>Prime o grande botão START. O cronómetro inicia imediatamente.</p></div>
+<div class="card"><div class="card-title">🔊 Início automático</div><p>Prime INÍCIO AUTOMÁTICO: a sequência de voz "Preparados… Atletas… Prontos… JÁ!" com bips e o cronómetro arranca sozinho.</p></div>
+</div>
+<h3>Botões por atleta</h3>
+<table>
+<tr><th>Botão</th><th>Ação</th></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Regista uma passagem intermédia. Cada vez que o atleta toca na parede, prime LAP.</td></tr>
+<tr><td><span class="btn-tag red">STOP</span></td><td>Regista a chegada e fixa o tempo final.</td></tr>
+<tr><td><span class="btn-tag">RST</span></td><td>Apaga os dados do atleta (com confirmação).</td></tr>
+</table>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Botões de volume físicos (PRO)</strong>Com PRO podes usar os botões de volume do telemóvel como LAP e START/STOP. Funciona com o ecrã apagado.</div></div>
+<h3>Gerir várias séries</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Quando todos terminaram, prime <span class="btn-tag">FIM SÉRIE</span>. Os resultados são guardados.</span></li>
+<li><span class="step-num">2</span><span>Prime <span class="btn-tag green">PRÓXIMA SÉRIE</span> para carregar os atletas seguintes.</span></li>
+<li><span class="step-num">3</span><span>Repete para todas as séries. No final podes ver a classificação unificada.</span></li>
+</ul>
+<h3>Estafetas</h3>
+<p>Seleciona o modo <strong>Estafetas</strong> na configuração. Cada equipa tem até 4 nadadores. Ao toque na parede do primeiro nadador, o cronómetro passa automaticamente para o segundo.</p>`,
+
+      training: `<p>O modo treino é projetado para sessões com várias repetições e recuperações. Cada atleta tem o seu próprio cronómetro independente.</p>
+<h3>Botões específicos de treino</h3>
+<table>
+<tr><th>Botão</th><th>Ação</th></tr>
+<tr><td><span class="btn-tag green">START</span></td><td>Inicia o cronómetro individual do atleta.</td></tr>
+<tr><td><span class="btn-tag blue">LAP</span></td><td>Regista uma passagem intermédia durante a repetição.</td></tr>
+<tr><td><span class="btn-tag yellow">REST</span></td><td>Marca o início da recuperação. O tempo de descanso é registado separadamente.</td></tr>
+<tr><td><span class="btn-tag red">FIM</span></td><td>Termina a série para esse atleta.</td></tr>
+</table>
+<h3>Análise automática de séries</h3>
+<p>O CronoPat reconhece automaticamente os padrões de treino. Nos resultados verás:</p>
+<ul class="steps">
+<li><span class="step-num">→</span><span>O padrão detetado (ex. <em>"4×50m Livres"</em>)</span></li>
+<li><span class="step-num">→</span><span>Média, melhor e pior tempo da série</span></li>
+<li><span class="step-num">→</span><span>Tempos de recuperação (REST) entre repetições</span></li>
+</ul>`,
+
+      results: `<p>No final de cada série, os resultados são guardados automaticamente. Podes vê-los, exportá-los e partilhá-los a qualquer momento.</p>
+<h3>As três vistas da classificação</h3>
+<div class="grid">
+<div class="card"><div class="card-title">🥇 Classificação geral</div><p>Todos os atletas ordenados por tempo final, separados por sexo (M e F).</p></div>
+<div class="card"><div class="card-title">📋 Por categoria</div><p>Classificações separadas por cada categoria.</p></div>
+<div class="card"><div class="card-title">📊 Detalhe</div><p>Todas as passagens intermédias por atleta.</p></div>
+<div class="card"><div class="card-title">✏️ Editor</div><p>Edita nomes ou tempos diretamente na lista de resultados.</p></div>
+</div>
+<h3>Exportação de dados</h3>
+<table>
+<tr><th>Formato</th><th>Conteúdo</th><th>Uso típico</th></tr>
+<tr><td>📄 PDF</td><td>Classificação geral + categoria + detalhe passagens</td><td>Relatório oficial, impressão</td></tr>
+<tr><td>📊 CSV</td><td>Dados estruturados com todos os splits</td><td>Software de secretariado, análise</td></tr>
+<tr><td>📝 Relatório</td><td>Texto formatado com classificação</td><td>WhatsApp, email rápido</td></tr>
+</table>
+<div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Importar resultados de CSV</strong>Nos resultados, mantém premido o botão de exportação CSV ~1 segundo. Abre-se um seletor para <strong>importar</strong> um CSV exportado anteriormente.</div></div>`,
+
+      live: `<p><strong>CronoPat Live</strong> transmite resultados em tempo real para qualquer ecrã na mesma rede Wi-Fi: TV, tablet, projetor, laptop do público. Sem internet.</p>
+<h3>Como ativá-lo</h3>
+<div class="live-step"><span class="live-num">1</span><span>Liga o telemóvel e o ecrã externo à <strong>mesma rede Wi-Fi</strong> (ou usa o hotspot do telemóvel).</span></div>
+<div class="live-step"><span class="live-num">2</span><span>Na app, prime o interruptor <strong>LIVE</strong> (no topo). A app mostra o endereço IP e um QR code.</span></div>
+<div class="live-step"><span class="live-num">3</span><span>No ecrã externo: abre um browser e escreve o IP mostrado (ex. <code>192.168.1.5:8080</code>), ou <strong>lê o QR code</strong>.</span></div>
+<div class="live-step"><span class="live-num">4</span><span>Os resultados aparecem automaticamente cada vez que um atleta termina. A página atualiza-se sozinha.</span></div>
+<h3>O que se vê no ecrã</h3>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Classificação unificada com pódio em <span style="color:var(--gold)">ouro</span>, <span style="color:var(--silver)">prata</span> e <span style="color:var(--bronze)">bronze</span>.</span></li>
+<li><span class="step-num">→</span><span>Splits com cores estilo F1 — quem estava na frente (progressivo) e quem nadou esse troço mais rápido (parcial).</span></li>
+<li><span class="step-num">→</span><span>Novas séries entram com <strong>animação</strong> — linhas deslizantes e medalhas do pódio com ressalto.</span></li>
+<li><span class="step-num">→</span><span>Botão <strong>∑ TOTAL</strong>: classificação cumulativa de todas as corridas do dia.</span></li>
+<li><span class="step-num">→</span><span><strong>Toca num atleta</strong> para abrir o popup com todos os tempos do dia.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Primeira vez no iOS?</strong>A primeira vez que ativas o Live no iPhone, o iOS pede permissão de rede local. Prime <strong>Permitir</strong>.</div></div>`,
+
+      hidden: `<p>O CronoPat tem funções avançadas acessíveis por <strong>pressão longa</strong> (~1 segundo). O telemóvel vibra levemente para confirmar.</p>
+<ul class="hidden-list">
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>+ SÉRIE → Modo ciclo</strong><p>Ativa/desativa o modo ciclo de séries. Quando ativo, o botão fica colorido. No fim da última série, o CronoPat propõe automaticamente uma nova corrida com os mesmos atletas.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>Botão exportar CSV → Importar resultados</strong><p>Em vez de exportar, abre o seletor para importar um CSV guardado anteriormente.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>SYNC (Google Sheet) → Pré-visualização</strong><p>Mostra os dados brutos descarregados antes de importar.</p></div></li>
+<li class="hidden-item"><span class="hidden-gesture">Long press</span><div class="hidden-text"><strong>Botão importar BD → Seletor nativo</strong><p>Abre diretamente o seletor de ficheiros nativo do sistema operativo.</p></div></li>
+</ul>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div class="callout-body"><strong>Nota</strong>Os gestos ocultos não têm efeitos acidentais: antes de ações importantes, o CronoPat pede sempre confirmação.</div></div>`,
+
+      pro: `<p>O CronoPat é gratuito com um teste de 7 dias (extensível a 14). A versão PRO compra-se uma vez só ou com subscrição mensal.</p>
+<table class="pro-table">
+<tr><th>Função</th><th>FREE</th><th>PRO</th></tr>
+<tr><td>Pistas simultâneas</td><td>1</td><td>até 10</td></tr>
+<tr><td>Temas gráficos</td><td>2</td><td>11</td></tr>
+<tr><td>Botões volume físicos</td><td>✗</td><td>✓</td></tr>
+<tr><td>Todos os modos</td><td>✓</td><td>✓</td></tr>
+<tr><td>Base de dados atletas</td><td>✓</td><td>✓</td></tr>
+<tr><td>Exportar PDF / CSV</td><td>✓</td><td>✓</td></tr>
+<tr><td>CronoPat Live</td><td>✓</td><td>✓</td></tr>
+</table>
+<h3>Opções de compra</h3>
+<div class="grid">
+<div class="card"><div class="card-title">💎 PRO permanente</div><p>Pagamento único — 17,99 €. CronoPat PRO para sempre nesse dispositivo.</p></div>
+<div class="card"><div class="card-title">📅 PRO 30 dias</div><p>Subscrição mensal — 3,99 €. Ideal para quem usa o CronoPat só em certos períodos.</p></div>
+</div>
+<div class="callout accent"><span class="callout-icon">🔄</span><div class="callout-body"><strong>Já compraste?</strong>Se mudares de dispositivo ou reinstalares a app, prime <strong>"Restaurar PRO"</strong> nas definições para recuperar a tua compra sem pagar novamente.</div></div>`,
+
+      faq: `<h3>O Live não se liga — o que faço?</h3>
+<p>Certifica-te de que o telemóvel e o ecrã estão na <strong>mesma rede Wi-Fi</strong>. No iPhone, na primeira ativação prime <em>Permitir</em> quando aparecer o pedido de permissão de rede local.</p>
+<h3>Perdi dados depois de fechar a app — porquê?</h3>
+<p>O CronoPat guarda o estado automaticamente após cada ação. Se o sistema fechar a app à força num momento crítico, os dados da última ação podem não ser guardados. Não saias da app enquanto o cronómetro estiver a funcionar.</p>
+<h3>Posso usar o CronoPat sem base de dados?</h3>
+<p>Sim. Prime <span class="btn-tag">NOVO</span> na configuração para adicionar atletas rapidamente só com o nome.</p>
+<h3>Como exporto resultados para a secretaria?</h3>
+<p>Usa o botão <strong>CSV</strong> no ecrã de resultados. O ficheiro gerado é compatível com os principais programas de secretariado e inclui todas as passagens intermédias.</p>
+<h3>O bip não se ouve durante a corrida — o que fazer?</h3>
+<p>Certifica-te de que o volume está alto e que o telemóvel não está em modo silencioso. No iPhone, verifica que a campainha está ativa. Se o problema persistir, tenta mudar o modo de áudio nas definições.</p>
+<h3>Posso cronometrar corridas de outras disciplinas além da natação?</h3>
+<p>Sim. O CronoPat suporta atletismo, ciclismo, triatlo, salvamento aquático, corrida em estrada e outras disciplinas.</p>`
+    }
+  }
+};
+
+function setLang(code) {
+  if (code !== 'it' && !T[code]) return;
+  document.documentElement.lang = code;
+  localStorage.setItem('cronopat_tutorial_lang', code);
+
+  if (code === 'it') {
+    // ripristina originali italiani
+    SECTIONS.forEach(k => {
+      const t = document.getElementById('title-' + k);
+      const b = document.getElementById('body-' + k);
+      if (t && _originals['title-' + k] !== undefined) t.textContent = _originals['title-' + k];
+      if (b && _originals['body-' + k] !== undefined) b.innerHTML = _originals['body-' + k];
+    });
+    document.getElementById('hero-sub').innerHTML = _originals['hero-sub'];
+    document.getElementById('badge-langs').textContent = _originals['badge-langs'];
+    document.getElementById('badge-themes').textContent = _originals['badge-themes'];
+    document.querySelectorAll('[data-nav]').forEach(a => { const k = a.dataset.nav; if (_originals['nav-'+k]) a.textContent = _originals['nav-'+k]; });
+    document.getElementById('footer-1').innerHTML = _originals['footer-1'];
+    document.getElementById('footer-2').innerHTML = _originals['footer-2'];
+    document.title = 'CronoPat — Guida completa';
+  } else {
+    const t = T[code];
+    document.getElementById('hero-sub').innerHTML = t.hero_sub;
+    document.getElementById('badge-langs').textContent = t.badge_langs;
+    document.getElementById('badge-themes').textContent = t.badge_themes;
+    document.querySelectorAll('[data-nav]').forEach(a => { const k = a.dataset.nav; if (t.nav[k]) a.textContent = t.nav[k]; });
+    SECTIONS.forEach(k => {
+      const title = document.getElementById('title-' + k);
+      const body = document.getElementById('body-' + k);
+      if (title && t.titles[k]) title.textContent = t.titles[k];
+      if (body && t.bodies[k]) body.innerHTML = t.bodies[k];
+    });
+    document.getElementById('footer-1').innerHTML = t.footer[0];
+    document.getElementById('footer-2').innerHTML = t.footer[1];
+    const titles = {en:'Complete guide',es:'Guía completa',fr:'Guide complet',pt:'Guia completa'};
+    document.title = 'CronoPat — ' + (titles[code] || 'Guide');
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === code));
+}
+
+// Salva gli originali italiani, poi applica la lingua salvata
+(function() {
+  SECTIONS.forEach(k => {
+    const t = document.getElementById('title-' + k);
+    const b = document.getElementById('body-' + k);
+    if (t) _originals['title-' + k] = t.textContent;
+    if (b) _originals['body-' + k] = b.innerHTML;
+  });
+  _originals['hero-sub'] = document.getElementById('hero-sub').innerHTML;
+  _originals['badge-langs'] = document.getElementById('badge-langs').textContent;
+  _originals['badge-themes'] = document.getElementById('badge-themes').textContent;
+  document.querySelectorAll('[data-nav]').forEach(a => { _originals['nav-'+a.dataset.nav] = a.textContent; });
+  _originals['footer-1'] = document.getElementById('footer-1').innerHTML;
+  _originals['footer-2'] = document.getElementById('footer-2').innerHTML;
+
+  const saved = localStorage.getItem('cronopat_tutorial_lang') || navigator.language.split('-')[0] || 'it';
+  const valid = ['it','en','es','fr','pt'];
+  setLang(valid.includes(saved) ? saved : 'it');
+})();
+</script>
 
 </body>
 </html>

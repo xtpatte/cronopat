@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CronoPat — Guida completa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #222;
+    --accent: #00b894;
+    --accent2: #00d2d3;
+    --text: #f0f0f0;
+    --muted: rgba(255,255,255,0.55);
+    --border: rgba(255,255,255,0.08);
+    --gold: #ffd700;
+    --silver: #b0b8c1;
+    --bronze: #cd7f32;
+    --warn: #fd79a8;
+    --tip: #74b9ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(15,15,15,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-sep { color: var(--border); flex-shrink: 0; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 64px 24px 48px;
+    background: linear-gradient(180deg, #0a1a14 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 24px;
+  }
+  .badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .badge.green { background: rgba(0,184,148,0.15); color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .content {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── SEZIONI ── */
+  .section {
+    margin-top: 56px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 28px 0 10px;
+    letter-spacing: 0.3px;
+  }
+  p { margin-bottom: 12px; color: rgba(255,255,255,0.85); }
+
+  /* ── STEP LIST ── */
+  .steps { list-style: none; margin: 12px 0 20px; }
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    background: var(--accent);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.75rem;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; font-size: 0.9rem; }
+  .callout-body strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+  .callout.tip { background: rgba(116,185,255,0.1); border-left: 3px solid var(--tip); }
+  .callout.tip .callout-icon { color: var(--tip); }
+  .callout.warn { background: rgba(253,121,168,0.1); border-left: 3px solid var(--warn); }
+  .callout.warn .callout-icon { color: var(--warn); }
+  .callout.secret {
+    background: rgba(253,203,110,0.08);
+    border-left: 3px solid #fdcb6e;
+  }
+  .callout.secret .callout-icon { color: #fdcb6e; }
+  .callout.accent { background: rgba(0,184,148,0.08); border-left: 3px solid var(--accent); }
+
+  /* ── GRID CARD ── */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card p { font-size: 0.82rem; margin: 0; color: var(--muted); }
+
+  /* ── TAG BTN ── */
+  .btn-tag {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-family: 'Montserrat', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  .btn-tag.green { background: rgba(0,184,148,0.15); border-color: var(--accent); color: var(--accent); }
+  .btn-tag.red { background: rgba(214,48,49,0.15); border-color: #d63031; color: #ff7675; }
+  .btn-tag.yellow { background: rgba(253,203,110,0.15); border-color: #fdcb6e; color: #fdcb6e; }
+  .btn-tag.blue { background: rgba(116,185,255,0.15); border-color: var(--tip); color: var(--tip); }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.85rem; }
+  th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 700; color: var(--accent); }
+
+  /* ── HIDDEN GESTURES SECTION ── */
+  .hidden-list { list-style: none; margin: 12px 0; }
+  .hidden-item {
+    background: var(--surface);
+    border: 1px solid rgba(253,203,110,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .hidden-gesture {
+    background: rgba(253,203,110,0.12);
+    color: #fdcb6e;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .hidden-text strong { color: var(--text); font-size: 0.9rem; }
+  .hidden-text p { font-size: 0.82rem; color: var(--muted); margin: 3px 0 0; }
+
+  /* ── LIVE SECTION ── */
+  .live-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .live-num {
+    background: var(--surface2);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.8rem;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── PRO FEATURES ── */
+  .pro-table td:nth-child(2), .pro-table td:nth-child(3) {
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">CronoPat</span>
+  <span class="nav-sep">|</span>
+  <a href="#inizio">Inizio</a>
+  <a href="#database">Database</a>
+  <a href="#setup">Setup gara</a>
+  <a href="#gara">In gara</a>
+  <a href="#allenamento">Allenamento</a>
+  <a href="#risultati">Risultati</a>
+  <a href="#live">Live</a>
+  <a href="#nascosti">Gesti nascosti</a>
+  <a href="#pro">PRO</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<div class="hero">
+  <span class="hero-icon">🏊</span>
+  <h1>CronoPat</h1>
+  <p>Cronometro professionale per nuoto, atletica e sport acquatici.<br>Questa guida ti accompagna dalla prima installazione all'uso avanzato.</p>
+  <div class="badges">
+    <span class="badge green">iOS &amp; Android</span>
+    <span class="badge">Versione 250.68</span>
+    <span class="badge">5 lingue</span>
+    <span class="badge">11 temi</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="inizio">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>Primo avvio</h2>
+    </div>
+
+    <p>Dopo l'installazione, CronoPat si avvia con un <strong>trial gratuito di 7 giorni</strong> con tutte le funzionalità PRO attive. Puoi usarla subito senza registrazioni.</p>
+
+    <h3>Impostazioni iniziali consigliate</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Vai in <strong>Impostazioni</strong> (icona ingranaggio in alto) e scegli la tua <strong>lingua</strong>: italiano, inglese, spagnolo, francese o portoghese.</span></li>
+      <li><span class="step-num">2</span><span>Scegli il <strong>tema grafico</strong> che preferisci — ci sono 11 temi disponibili (2 gratuiti, gli altri con PRO).</span></li>
+      <li><span class="step-num">3</span><span>Seleziona la <strong>mano operatore</strong> (destra o sinistra) per posizionare i tasti principali dove è più comodo tenerli.</span></li>
+      <li><span class="step-num">4</span><span>Scegli la <strong>modalità audio</strong>: beep elettronico (default) o suono più caldo da file.</span></li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Trial di 14 giorni</strong>
+        Puoi estendere il trial gratuito di altri 7 giorni lasciando una recensione sull'App Store / Play Store. Il pulsante per farlo compare nel pannello versione PRO.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="database">
+    <div class="section-header">
+      <span class="section-icon">👥</span>
+      <h2>Database atleti</h2>
+    </div>
+
+    <p>Prima di cronometrare una gara, carica gli atleti nel database. Puoi farlo manualmente, da CSV, o sincronizzando un Google Sheet.</p>
+
+    <h3>Aggiungere atleti manualmente</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Vai nella scheda <strong>Database</strong> (icona tabella in basso).</span></li>
+      <li><span class="step-num">2</span><span>Premi il pulsante <span class="btn-tag green">+ NUOVO</span> per aprire il modulo di inserimento.</span></li>
+      <li><span class="step-num">3</span><span>Compila: <em>Nome</em> (Cognome Nome), <em>Anno di nascita</em>, <em>Categoria</em>, <em>Squadra</em>, <em>Sesso</em>.</span></li>
+      <li><span class="step-num">4</span><span>Premi <strong>Salva</strong>. L'atleta appare subito nella lista.</span></li>
+    </ul>
+
+    <h3>Importare atleti da CSV</h3>
+    <p>Se hai già un elenco di atleti in un foglio Excel o Google Sheet, esportalo come CSV e importalo in CronoPat.</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Il file CSV deve avere colonne: <code>ID;Nome;Sesso;Anno;Categoria;Squadra</code></span></li>
+      <li><span class="step-num">2</span><span>Nella scheda Database, <strong>tieni premuto</strong> il tasto di importazione per 1 secondo → si apre il file picker.</span></li>
+      <li><span class="step-num">3</span><span>Seleziona il file CSV. Gli atleti vengono aggiunti o aggiornati automaticamente.</span></li>
+    </ul>
+
+    <h3>Sincronizzazione Google Sheet</h3>
+    <p>Ideale per gestori di club che aggiornano il database da PC: pubblica il tuo Google Sheet come CSV e incolla il link in CronoPat.</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Su Google Sheet: <em>File → Pubblica sul web → CSV → Copia link</em>.</span></li>
+      <li><span class="step-num">2</span><span>In CronoPat: Database → Impostazioni → incolla il link nel campo <em>Google Sheet URL</em>.</span></li>
+      <li><span class="step-num">3</span><span>Premi <span class="btn-tag blue">SYNC</span> ogni volta che vuoi aggiornare.</span></li>
+    </ul>
+
+    <div class="callout secret">
+      <span class="callout-icon">🔐</span>
+      <div class="callout-body">
+        <strong>Gesto nascosto — Anteprima dati raw</strong>
+        Tieni premuto il tasto SYNC per 1 secondo per vedere i dati grezzi scaricati dal Google Sheet prima che vengano importati. Utile per verificare che il formato sia corretto.
+      </div>
+    </div>
+
+    <h3>Cercare e ordinare</h3>
+    <p>Nella tabella database puoi:</p>
+    <div class="grid">
+      <div class="card"><div class="card-title">🔍 Ricerca live</div><p>Digita nome o squadra nel campo di ricerca: la lista si filtra in tempo reale.</p></div>
+      <div class="card"><div class="card-title">↕️ Ordinamento</div><p>Tocca l'intestazione di una colonna per ordinare crescente, decrescente o tornare all'ordine originale.</p></div>
+      <div class="card"><div class="card-title">📈 Statistiche</div><p>Premi l'icona grafico accanto a un atleta per vedere il suo storico tempi e l'andamento nel tempo.</p></div>
+      <div class="card"><div class="card-title">✏️ Modifica</div><p>Premi la matita per aggiornare i dati di un atleta in qualsiasi momento.</p></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="setup">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>Configurare una gara</h2>
+    </div>
+
+    <p>Prima di ogni gara, imposta i dettagli nella schermata di setup. Ci vuole meno di un minuto.</p>
+
+    <h3>Campi da compilare</h3>
+    <table>
+      <tr><th>Campo</th><th>Descrizione</th><th>Esempio</th></tr>
+      <tr><td>Nome evento</td><td>La manifestazione sportiva</td><td>Trofeo Città di Verona</td></tr>
+      <tr><td>Nome gara</td><td>La specifica gara</td><td>100m Stile Libero</td></tr>
+      <tr><td>Modalità</td><td>Singoli, Staffette o Allenamento</td><td>Singoli</td></tr>
+      <tr><td>Distanza split</td><td>Ogni quanti metri registrare un passaggio</td><td>50m</td></tr>
+      <tr><td>Stile / Tipo</td><td>Disciplina sportiva</td><td>SL, DO, RA, DF…</td></tr>
+    </table>
+
+    <h3>Assegnare gli atleti alle corsie</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Premi <span class="btn-tag green">+ BATT.</span> per aggiungere la prima batteria (se hai più batterie aggiungile tutte).</span></li>
+      <li><span class="step-num">2</span><span>Premi <span class="btn-tag">+ AGGIUNGI</span> per selezionare un atleta dal database (cerca per nome o squadra).</span></li>
+      <li><span class="step-num">3</span><span>Tocca il numero di <strong>corsia</strong> accanto all'atleta per cambiarlo (cicla tra 1–9).</span></li>
+      <li><span class="step-num">4</span><span>Tocca il numero di <strong>batteria</strong> per spostare l'atleta in una batteria diversa.</span></li>
+      <li><span class="step-num">5</span><span>Premi <span class="btn-tag">NUOVO</span> per aggiungere un atleta al volo senza database.</span></li>
+    </ul>
+
+    <div class="callout secret">
+      <span class="callout-icon">🔐</span>
+      <div class="callout-body">
+        <strong>Gesto nascosto — Modalità ciclo batterie</strong>
+        Tieni premuto il tasto <span class="btn-tag">+ BATT.</span> per circa 1 secondo per attivare la <strong>modalità ciclo</strong>. Quando è attiva, il tasto diventa colorato: al termine dell'ultima batteria CronoPat chiede il nome della gara successiva e riparte automaticamente con gli stessi atleti. Perfetto per gare con molte ripetizioni (es. staffette in serie). Per disattivarlo, tieni di nuovo premuto.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="gara">
+    <div class="section-header">
+      <span class="section-icon">⏱️</span>
+      <h2>Durante la gara</h2>
+    </div>
+
+    <h3>Partenza</h3>
+    <p>Hai due modi per far partire il cronometro:</p>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">▶ Avvio manuale</div>
+        <p>Premi il grande tasto START in fondo alla schermata. Il timer parte immediatamente.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🔊 Partenza automatica</div>
+        <p>Premi START AUTOMATICO: parte la sequenza vocale "Prepararsi… Atleti… A posto… VIA!" con beep e il timer scatta in automatico.</p>
+      </div>
+    </div>
+
+    <h3>I pulsanti per atleta</h3>
+    <p>Ogni atleta ha la sua riga con tre tasti:</p>
+    <table>
+      <tr><th>Tasto</th><th>Cosa fa</th></tr>
+      <tr><td><span class="btn-tag blue">LAP</span></td><td>Registra un passaggio intermedio (split). Ogni volta che l'atleta tocca la parete, premi LAP.</td></tr>
+      <tr><td><span class="btn-tag red">STOP</span></td><td>Registra l'arrivo e congela il tempo finale dell'atleta.</td></tr>
+      <tr><td><span class="btn-tag">RST</span></td><td>Cancella i dati del singolo atleta (con conferma).</td></tr>
+    </table>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Tasti volume hardware (PRO)</strong>
+        Con la versione PRO puoi usare i tasti volume fisici del telefono come LAP e START/STOP. Funziona anche con lo schermo spento — utile se tieni il telefono in tasca o su un supporto.
+      </div>
+    </div>
+
+    <h3>Gestire più batterie</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Quando tutti gli atleti della batteria hanno terminato, premi <span class="btn-tag">FINE BATTERIA</span>. I risultati vengono salvati.</span></li>
+      <li><span class="step-num">2</span><span>Premi <span class="btn-tag green">PROSSIMA BATTERIA</span> per caricare gli atleti della batteria successiva.</span></li>
+      <li><span class="step-num">3</span><span>Ripeti per tutte le batterie. Al termine puoi vedere la classifica unificata.</span></li>
+    </ul>
+
+    <h3>Staffette</h3>
+    <p>Seleziona la modalità <strong>Staffette</strong> nel setup. Ogni squadra ha fino a 4 frazionisti. Al tocco di parete del primo frazionista, il timer passa automaticamente al secondo — basta premere LAP al momento del cambio.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="allenamento">
+    <div class="section-header">
+      <span class="section-icon">🏋️</span>
+      <h2>Modalità allenamento</h2>
+    </div>
+
+    <p>La modalità allenamento è progettata per sessioni con più ripetizioni e recuperi. Ogni atleta ha il proprio timer indipendente.</p>
+
+    <h3>Pulsanti specifici dell'allenamento</h3>
+    <table>
+      <tr><th>Tasto</th><th>Cosa fa</th></tr>
+      <tr><td><span class="btn-tag green">START</span></td><td>Fa partire il timer del singolo atleta (ogni atleta parte nel suo momento).</td></tr>
+      <tr><td><span class="btn-tag blue">LAP</span></td><td>Registra un passaggio intermedio durante la ripetizione.</td></tr>
+      <tr><td><span class="btn-tag yellow">REST</span></td><td>Segna l'inizio del recupero. Il tempo di recupero viene registrato separatamente.</td></tr>
+      <tr><td><span class="btn-tag red">FINE</span></td><td>Termina la serie per quell'atleta.</td></tr>
+    </table>
+
+    <h3>Analisi automatica delle serie</h3>
+    <p>CronoPat riconosce automaticamente i pattern di allenamento. Nella schermata risultati vedrai:</p>
+    <ul class="steps">
+      <li><span class="step-num">→</span><span>Il pattern rilevato (es. <em>"4×50m Stile Libero"</em>)</span></li>
+      <li><span class="step-num">→</span><span>Media dei tempi, miglior tempo e peggior tempo della serie</span></li>
+      <li><span class="step-num">→</span><span>I tempi di recupero (REST) tra le ripetizioni</span></li>
+    </ul>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="risultati">
+    <div class="section-header">
+      <span class="section-icon">🏆</span>
+      <h2>Risultati ed export</h2>
+    </div>
+
+    <p>Al termine di ogni batteria i risultati vengono salvati automaticamente. Puoi vederli, esportarli e condividerli in qualsiasi momento.</p>
+
+    <h3>Le tre viste della classifica</h3>
+    <div class="grid">
+      <div class="card"><div class="card-title">🥇 Classifica generale</div><p>Tutti gli atleti ordinati per tempo finale, separati per sesso (M e F).</p></div>
+      <div class="card"><div class="card-title">📋 Per categoria</div><p>Classifiche separate per ogni categoria (Ragazzi, Juniores, Assoluti…).</p></div>
+      <div class="card"><div class="card-title">📊 Dettaglio</div><p>Tutti i passaggi intermedi per ogni atleta, con tempi progressivi e parziali.</p></div>
+      <div class="card"><div class="card-title">✏️ Editor</div><p>Modifica nomi o tempi direttamente nella lista risultati in caso di errore.</p></div>
+    </div>
+
+    <h3>Export dei dati</h3>
+    <table>
+      <tr><th>Formato</th><th>Contenuto</th><th>Uso tipico</th></tr>
+      <tr><td>📄 PDF</td><td>Classifica generale + per categoria + dettaglio passaggi</td><td>Comunicato ufficiale, stampa</td></tr>
+      <tr><td>📊 CSV</td><td>Dati strutturati con tutti gli split</td><td>Software segreteria, analisi</td></tr>
+      <tr><td>📝 Report</td><td>Testo formattato con classifica</td><td>WhatsApp, email rapida</td></tr>
+    </table>
+
+    <div class="callout secret">
+      <span class="callout-icon">🔐</span>
+      <div class="callout-body">
+        <strong>Gesto nascosto — Importa risultati da CSV</strong>
+        Nella schermata risultati, tieni premuto il tasto di export (quello del CSV) per circa 1 secondo. Si apre il file picker per <strong>importare</strong> risultati da un file CSV precedentemente esportato — utile per recuperare dati o unire sessioni diverse.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="live">
+    <div class="section-header">
+      <span class="section-icon">📡</span>
+      <h2>CronoPat Live</h2>
+    </div>
+
+    <p><strong>CronoPat Live</strong> trasmette i risultati in tempo reale su qualsiasi schermo connesso alla stessa rete Wi-Fi: TV, tablet, proiettore, laptop del pubblico. Non serve internet.</p>
+
+    <h3>Come attivarlo</h3>
+    <div class="live-step">
+      <span class="live-num">1</span>
+      <span>Collega il telefono e lo schermo esterno alla <strong>stessa rete Wi-Fi</strong> (oppure usa l'hotspot del telefono).</span>
+    </div>
+    <div class="live-step">
+      <span class="live-num">2</span>
+      <span>Nell'app, premi il toggle <strong>LIVE</strong> (interruttore in alto). L'app mostra l'indirizzo IP e un QR code.</span>
+    </div>
+    <div class="live-step">
+      <span class="live-num">3</span>
+      <span>Sullo schermo esterno: apri il browser e digita l'indirizzo IP mostrato (es. <code>192.168.1.5:8080</code>), oppure <strong>scansiona il QR code</strong>.</span>
+    </div>
+    <div class="live-step">
+      <span class="live-num">4</span>
+      <span>I risultati appaiono automaticamente ogni volta che un atleta termina. La pagina si aggiorna da sola.</span>
+    </div>
+
+    <h3>Cosa si vede sullo schermo</h3>
+    <ul class="steps">
+      <li><span class="step-num">→</span><span>Classifica unificata per gara, con podio evidenziato in <span style="color:var(--gold)">oro</span>, <span style="color:var(--silver)">argento</span> e <span style="color:var(--bronze)">bronzo</span>.</span></li>
+      <li><span class="step-num">→</span><span>Per ogni atleta: passaggi intermedi con colori F1 — <strong>chi era in testa</strong> a ogni split (progressivo) e <strong>chi ha nuotato quel tratto più veloce</strong> (parziale) sono evidenziati in colori diversi.</span></li>
+      <li><span class="step-num">→</span><span>Le nuove batterie entrano con un'<strong>animazione</strong> — le righe scivolano dentro e le medaglie del podio appaiono con un rimbalzo.</span></li>
+      <li><span class="step-num">→</span><span>Tasto <strong>∑ TOTALE</strong>: mostra la classifica cumulativa di tutte le gare della giornata.</span></li>
+      <li><span class="step-num">→</span><span><strong>Tocca un atleta</strong> per aprire il suo popup con tutti i tempi della giornata.</span></li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Prima volta su iOS?</strong>
+        La prima volta che attivi il Live su iPhone, iOS chiede il permesso di usare la rete locale. Premi <strong>Consenti</strong> — è necessario per far funzionare il server.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="nascosti">
+    <div class="section-header">
+      <span class="section-icon">🔐</span>
+      <h2>Gesti nascosti</h2>
+    </div>
+
+    <p>CronoPat ha alcune funzioni avanzate accessibili tramite <strong>pressione prolungata</strong> (tieni premuto circa 1 secondo). Il telefono vibra leggermente per confermare l'azione.</p>
+
+    <ul class="hidden-list">
+      <li class="hidden-item">
+        <span class="hidden-gesture">Long press</span>
+        <div class="hidden-text">
+          <strong>+ BATT. → Modalità ciclo</strong>
+          <p>Attiva/disattiva la modalità ciclo batterie. Quando è attiva, il tasto diventa colorato. Al termine dell'ultima batteria, CronoPat propone automaticamente una nuova gara con gli stessi atleti. Perfetto per serie di gare ripetute.</p>
+        </div>
+      </li>
+      <li class="hidden-item">
+        <span class="hidden-gesture">Long press</span>
+        <div class="hidden-text">
+          <strong>Tasto export CSV → Importa risultati</strong>
+          <p>Invece di esportare, apre il file picker per importare un CSV di risultati salvato in precedenza.</p>
+        </div>
+      </li>
+      <li class="hidden-item">
+        <span class="hidden-gesture">Long press</span>
+        <div class="hidden-text">
+          <strong>SYNC (Google Sheet) → Anteprima raw</strong>
+          <p>Mostra i dati grezzi scaricati dal Google Sheet prima dell'importazione. Utile per verificare che il formato sia corretto.</p>
+        </div>
+      </li>
+      <li class="hidden-item">
+        <span class="hidden-gesture">Long press</span>
+        <div class="hidden-text">
+          <strong>Tasto import DB → File picker nativo</strong>
+          <p>Nel database atleti, il long press sul tasto di importazione apre direttamente il file picker nativo del sistema operativo per selezionare il CSV.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <div class="callout-body">
+        <strong>Nota</strong>
+        I gesti nascosti non hanno effetti accidentali: prima di eseguire azioni importanti, CronoPat chiede sempre conferma.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="pro">
+    <div class="section-header">
+      <span class="section-icon">⭐</span>
+      <h2>Versione PRO</h2>
+    </div>
+
+    <p>CronoPat è gratuita con un trial di 7 giorni (estendibile a 14). La versione PRO si acquista una volta sola o con abbonamento mensile.</p>
+
+    <table class="pro-table">
+      <tr><th>Funzione</th><th>FREE</th><th>PRO</th></tr>
+      <tr><td>Corsie simultanee</td><td>1</td><td>fino a 10</td></tr>
+      <tr><td>Temi grafici</td><td>2</td><td>11</td></tr>
+      <tr><td>Tasti volume hardware</td><td>✗</td><td>✓</td></tr>
+      <tr><td>Tutte le modalità</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Database atleti</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Export PDF / CSV</td><td>✓</td><td>✓</td></tr>
+      <tr><td>CronoPat Live</td><td>✓</td><td>✓</td></tr>
+    </table>
+
+    <h3>Opzioni di acquisto</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">💎 PRO permanente</div>
+        <p>Pagamento unico — 17,99€. CronoPat PRO per sempre, su quel dispositivo.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">📅 PRO 30 giorni</div>
+        <p>Abbonamento mensile — 3,99€. Ideale per chi usa CronoPat solo in determinati periodi.</p>
+      </div>
+    </div>
+
+    <div class="callout accent">
+      <span class="callout-icon">🔄</span>
+      <div class="callout-body">
+        <strong>Hai già acquistato?</strong>
+        Se cambi dispositivo o reinstalli l'app, premi <strong>"Ripristina PRO"</strong> nelle impostazioni per recuperare il tuo acquisto senza pagare di nuovo.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="faq">
+    <div class="section-header">
+      <span class="section-icon">❓</span>
+      <h2>Domande frequenti</h2>
+    </div>
+
+    <h3>Il Live non si connette — cosa faccio?</h3>
+    <p>Assicurati che telefono e schermo siano sulla <strong>stessa rete Wi-Fi</strong>. Se usi l'hotspot del telefono, connetti lo schermo all'hotspot. Su iPhone, al primo avvio del Live devi premere <em>Consenti</em> quando appare la richiesta di permesso rete locale.</p>
+
+    <h3>Ho perso i dati dopo aver chiuso l'app — perché?</h3>
+    <p>CronoPat salva lo stato automaticamente dopo ogni azione. Se l'app viene chiusa di forza dal sistema operativo in un momento critico, i dati dell'ultima azione potrebbero non essere salvati. Per sicurezza, non uscire dall'app mentre il cronometro è in corso.</p>
+
+    <h3>Posso usare CronoPat senza database atleti?</h3>
+    <p>Sì. Premi <span class="btn-tag">NUOVO</span> nel setup per aggiungere atleti al volo con solo il nome, senza dover compilare il database in anticipo.</p>
+
+    <h3>Come esporto i risultati per la segreteria?</h3>
+    <p>Usa il tasto <strong>CSV</strong> nella schermata risultati. Il file generato è compatibile con i principali software di segreteria sportiva ed include tutti i passaggi intermedi.</p>
+
+    <h3>Il beep non si sente durante la gara — cosa fare?</h3>
+    <p>Assicurati che il volume sia alzato e che il telefono non sia in modalità silenziosa. Su iPhone, verifica che la suoneria (non solo il volume multimediale) sia attiva. Se il problema persiste, prova a cambiare la modalità audio nelle impostazioni (da oscillatore a file WAV o viceversa).</p>
+
+    <h3>Posso cronometrare gare su distanze diverse dal nuoto?</h3>
+    <p>Sì. CronoPat supporta atletica, ciclismo, triathlon, salvamento acquatico (ostacoli e manichino), corsa su strada e altre discipline. Seleziona il tipo di gara nel campo <em>Stile/Tipo</em> durante il setup.</p>
+  </div>
+
+</div><!-- /content -->
+
+<footer>
+  <p>CronoPat &bull; Cronometro professionale per sport acquatici e atletica</p>
+  <p style="margin-top:6px">Sviluppato da <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contatto</a></p>
+</footer>
+
+</body>
+</html>

@@ -332,6 +332,7 @@
   <a href="#inizio" data-nav="start">Inizio</a>
   <a href="#database" data-nav="db">Database</a>
   <a href="#setup" data-nav="setup">Setup gara</a>
+  <a href="#batterie" data-nav="batterie">Batterie CSV</a>
   <a href="#gara" data-nav="race">In gara</a>
   <a href="#allenamento" data-nav="training">Allenamento</a>
   <a href="#risultati" data-nav="results">Risultati</a>
@@ -354,7 +355,7 @@
   <p id="hero-sub">Cronometro professionale per nuoto, atletica e sport acquatici.<br>Questa guida ti accompagna dalla prima installazione all'uso avanzato.</p>
   <div class="badges">
     <span class="badge green">iOS &amp; Android</span>
-    <span class="badge">Versione 251.69</span>
+    <span class="badge">Versione 264.74</span>
     <span class="badge" id="badge-langs">5 lingue</span>
     <span class="badge" id="badge-themes">11 temi</span>
   </div>
@@ -483,6 +484,57 @@
   </div><!-- /body-setup -->
 
   <!-- ══════════════════════════════════════════ -->
+  <div class="section" id="batterie">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <h2 id="title-batterie">Programma gare da CSV</h2>
+    </div>
+  <div id="body-batterie">
+    <p>Hai già il programma gare in formato CSV (start list o heat sheet)? CronoPat lo importa direttamente e popola corsie e batterie in automatico, senza doverle inserire a mano.</p>
+
+    <h3>Formato CSV accettato</h3>
+    <p>Il file CSV deve contenere queste colonne (separatore virgola o punto e virgola):</p>
+    <table>
+      <tr><th>Colonna</th><th>Obbligatoria</th><th>Esempio</th></tr>
+      <tr><td><code>Batteria</code></td><td>Sì (heat sheet)</td><td>1</td></tr>
+      <tr><td><code>Corsia</code></td><td>Sì (heat sheet)</td><td>4</td></tr>
+      <tr><td><code>Atleta</code></td><td>Sì</td><td>Rossi Mario</td></tr>
+      <tr><td><code>Evento</code></td><td>Sì</td><td>100m Stile Libero</td></tr>
+      <tr><td><code>Squadra</code></td><td>No</td><td>Sport Club Verona</td></tr>
+      <tr><td><code>Anno</code></td><td>No</td><td>2008</td></tr>
+      <tr><td><code>Categoria</code></td><td>No</td><td>R2009</td></tr>
+      <tr><td><code>TempoIscrizione</code></td><td>No</td><td>01:02.45</td></tr>
+    </table>
+    <p>Se il CSV non ha le colonne <code>Batteria</code> e <code>Corsia</code> (start list semplice), CronoPat apre una finestra per scegliere il numero di corsie e assegna gli atleti automaticamente.</p>
+
+    <h3>Come caricare il programma</h3>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Nella schermata di <strong>setup gara</strong>, premi il tasto <span class="btn-tag blue">📋 BATT. CSV</span>.</span></li>
+      <li><span class="step-num">2</span><span>Seleziona il file CSV dal tuo dispositivo.</span></li>
+      <li><span class="step-num">3</span><span>Se il CSV ha più eventi, si apre un popup: scegli l'evento che ti interessa e filtra per squadra se vuoi.</span></li>
+      <li><span class="step-num">4</span><span>Gli atleti appaiono nella schermata setup con le loro corsie e batterie già assegnate, esattamente come se li avessi inseriti a mano.</span></li>
+    </ul>
+
+    <h3>Dopo il caricamento</h3>
+    <ul class="steps">
+      <li><span class="step-num">→</span><span>Puoi toccare il numero di <strong>corsia</strong> o di <strong>batteria</strong> per modificarli.</span></li>
+      <li><span class="step-num">→</span><span>Se l'atleta è già nel tuo database, CronoPat lo riconosce automaticamente (per nome) e associa i suoi dati storici.</span></li>
+      <li><span class="step-num">→</span><span>Gli atleti non presenti nel database vengono aggiunti temporaneamente solo per questa sessione.</span></li>
+      <li><span class="step-num">→</span><span>In gara, usa il banner <strong>◀ ▶</strong> per passare da una batteria all'altra.</span></li>
+      <li><span class="step-num">→</span><span>Premi il <strong>✕ Rimuovi</strong> nell'intestazione per cancellare il programma caricato e tornare alla selezione manuale.</span></li>
+    </ul>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <div class="callout-body">
+        <strong>Riconoscimento atleti dal database</strong>
+        Se hai già gli atleti nel database di CronoPat, il riconoscimento è automatico per nome (non distingue maiuscole/minuscole). I tempi registrati vengono salvati nella storia dell'atleta come di consueto.
+      </div>
+    </div>
+  </div>
+  </div><!-- /body-batterie -->
+
+  <!-- ══════════════════════════════════════════ -->
   <div class="section" id="gara">
     <div class="section-header">
       <span class="section-icon">⏱️</span>
@@ -549,6 +601,16 @@
       <tr><td><span class="btn-tag yellow">REST</span></td><td>Segna l'inizio del recupero. Il tempo di recupero viene registrato separatamente.</td></tr>
       <tr><td><span class="btn-tag red">FINE</span></td><td>Termina la serie per quell'atleta.</td></tr>
     </table>
+
+    <h3>Start gruppo (partenza simultanea) 🆕</h3>
+    <p>Vuoi far partire due o più atleti nello stesso istante? Usa lo <strong>start gruppo</strong>:</p>
+    <ul class="steps">
+      <li><span class="step-num">1</span><span>Tieni premuto 500ms sulla carta di un atleta (non sui tasti). Il bordo diventa dorato e appare un'animazione.</span></li>
+      <li><span class="step-num">2</span><span>Premi a lungo su un secondo atleta per aggiungerlo alla selezione.</span></li>
+      <li><span class="step-num">3</span><span>Tocca il tasto <strong>▶ START GRUPPO</strong> che compare in cima: tutti gli atleti selezionati partono contemporaneamente.</span></li>
+      <li><span class="step-num">✕</span><span>Tocca la X per annullare la selezione senza avviare.</span></li>
+    </ul>
+    <p>Dopo la partenza ogni atleta continua in modo indipendente (LAP, REST, STOP separati).</p>
 
     <h3>Analisi automatica delle serie</h3>
     <p>CronoPat riconosce automaticamente i pattern di allenamento. Nella schermata risultati vedrai:</p>
@@ -775,14 +837,14 @@
 
 <script>
 const _originals = {};
-const SECTIONS = ['start','db','setup','race','training','results','live','hidden','pro','faq'];
+const SECTIONS = ['start','db','setup','batterie','race','training','results','live','hidden','pro','faq'];
 
 const T = {
   en: {
-    nav: {start:'Start',db:'Database',setup:'Race setup',race:'During race',training:'Training',results:'Results',live:'Live',hidden:'Hidden gestures',pro:'PRO',faq:'FAQ'},
+    nav: {start:'Start',db:'Database',setup:'Race setup',batterie:'Heat sheets CSV',race:'During race',training:'Training',results:'Results',live:'Live',hidden:'Hidden gestures',pro:'PRO',faq:'FAQ'},
     hero_sub: 'Professional stopwatch for swimming, athletics and water sports.<br>This guide takes you from first installation to advanced use.',
     badge_langs:'5 languages', badge_themes:'11 themes',
-    titles: {start:'First launch',db:'Athlete database',setup:'Race setup',race:'During the race',training:'Training mode',results:'Results & export',live:'CronoPat Live',hidden:'Hidden gestures',pro:'PRO version',faq:'FAQ'},
+    titles: {start:'First launch',db:'Athlete database',setup:'Race setup',batterie:'Heat program from CSV',race:'During the race',training:'Training mode',results:'Results & export',live:'CronoPat Live',hidden:'Hidden gestures',pro:'PRO version',faq:'FAQ'},
     footer: ['CronoPat &bull; Professional timer for water sports and athletics','Developed by <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contact</a>'],
     bodies: {
       start: `<p>After installation, CronoPat starts with a <strong>free 7-day trial</strong> with all PRO features active. No registration required.</p>
@@ -846,6 +908,36 @@ const T = {
 <li><span class="step-num">5</span><span>Press <span class="btn-tag">NEW</span> to add an athlete on the fly without database.</span></li>
 </ul>
 <div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Hidden gesture — Loop heats mode</strong>Long-press the <span class="btn-tag">+ HEAT</span> button for about 1 second to activate <strong>loop mode</strong>. When active, the button turns coloured: at the end of the last heat CronoPat asks for the next race name and restarts automatically with the same athletes. Perfect for repeated races. Long-press again to deactivate.</div></div>`,
+
+      batterie: `<p>Already have the meet program as a CSV file (start list or heat sheet)? CronoPat imports it directly and assigns lanes and heats automatically.</p>
+<h3>Accepted CSV format</h3>
+<p>The CSV file must have these columns (comma or semicolon separated):</p>
+<table>
+<tr><th>Column</th><th>Required</th><th>Example</th></tr>
+<tr><td><code>Batteria</code></td><td>Yes (heat sheet)</td><td>1</td></tr>
+<tr><td><code>Corsia</code></td><td>Yes (heat sheet)</td><td>4</td></tr>
+<tr><td><code>Atleta</code></td><td>Yes</td><td>Smith John</td></tr>
+<tr><td><code>Evento</code></td><td>Yes</td><td>100m Freestyle</td></tr>
+<tr><td><code>Squadra</code></td><td>No</td><td>Sport Club</td></tr>
+<tr><td><code>TempoIscrizione</code></td><td>No</td><td>01:02.45</td></tr>
+</table>
+<p>If the CSV has no <code>Batteria</code>/<code>Corsia</code> columns (simple start list), CronoPat opens a dialog to choose the number of lanes and assigns athletes automatically.</p>
+<h3>How to load the program</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>In the <strong>race setup</strong> screen, press the <span class="btn-tag blue">📋 HEAT CSV</span> button.</span></li>
+<li><span class="step-num">2</span><span>Select the CSV file from your device.</span></li>
+<li><span class="step-num">3</span><span>If the CSV has multiple events, a popup opens: choose the event and optionally filter by team.</span></li>
+<li><span class="step-num">4</span><span>Athletes appear in the setup screen with lanes and heats already assigned, just as if you had entered them manually.</span></li>
+</ul>
+<h3>After loading</h3>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Tap any <strong>lane</strong> or <strong>heat</strong> number to edit it.</span></li>
+<li><span class="step-num">→</span><span>Athletes already in your database are recognized automatically by name.</span></li>
+<li><span class="step-num">→</span><span>Athletes not in the database are added temporarily for this session only.</span></li>
+<li><span class="step-num">→</span><span>During the race, use the <strong>◀ ▶</strong> banner to switch between heats.</span></li>
+<li><span class="step-num">→</span><span>Press <strong>✕ Remove</strong> in the header bar to clear the loaded program and return to manual selection.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Automatic athlete recognition</strong>If athletes are already in your CronoPat database, they are matched by name (case-insensitive). Times are saved to their history as usual.</div></div>`,
 
       race: `<h3>Start</h3>
 <p>Two ways to start the timer:</p>
@@ -964,10 +1056,10 @@ const T = {
   },
 
   es: {
-    nav: {start:'Inicio',db:'Base de datos',setup:'Config. carrera',race:'Durante carrera',training:'Entrenamiento',results:'Resultados',live:'Live',hidden:'Gestos ocultos',pro:'PRO',faq:'FAQ'},
+    nav: {start:'Inicio',db:'Base de datos',setup:'Config. carrera',batterie:'Series CSV',race:'Durante carrera',training:'Entrenamiento',results:'Resultados',live:'Live',hidden:'Gestos ocultos',pro:'PRO',faq:'FAQ'},
     hero_sub: 'Cronómetro profesional para natación, atletismo y deportes acuáticos.<br>Esta guía te acompaña desde la primera instalación hasta el uso avanzado.',
     badge_langs:'5 idiomas', badge_themes:'11 temas',
-    titles: {start:'Primer inicio',db:'Base de datos de atletas',setup:'Configurar carrera',race:'Durante la carrera',training:'Modo entrenamiento',results:'Resultados y exportación',live:'CronoPat Live',hidden:'Gestos ocultos',pro:'Versión PRO',faq:'Preguntas frecuentes'},
+    titles: {start:'Primer inicio',db:'Base de datos de atletas',setup:'Configurar carrera',batterie:'Programa desde CSV',race:'Durante la carrera',training:'Modo entrenamiento',results:'Resultados y exportación',live:'CronoPat Live',hidden:'Gestos ocultos',pro:'Versión PRO',faq:'Preguntas frecuentes'},
     footer: ['CronoPat &bull; Cronómetro profesional para deportes acuáticos y atletismo','Desarrollado por <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contacto</a>'],
     bodies: {
       start: `<p>Tras la instalación, CronoPat arranca con un <strong>período de prueba gratuito de 7 días</strong> con todas las funciones PRO activas. Sin necesidad de registro.</p>
@@ -1030,6 +1122,31 @@ const T = {
 <li><span class="step-num">5</span><span>Pulsa <span class="btn-tag">NUEVO</span> para añadir un atleta sin base de datos.</span></li>
 </ul>
 <div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Modo ciclo de series</strong>Mantén pulsado <span class="btn-tag">+ SERIE</span> ~1 segundo para activar el <strong>modo ciclo</strong>. Cuando está activo, el botón cambia de color: al terminar la última serie, CronoPat propone automáticamente una nueva carrera con los mismos atletas.</div></div>`,
+
+      batterie: `<p>¿Ya tienes el programa de competición en CSV? CronoPat lo importa directamente y asigna calles y series automáticamente.</p>
+<h3>Formato CSV aceptado</h3>
+<table>
+<tr><th>Columna</th><th>Obligatoria</th><th>Ejemplo</th></tr>
+<tr><td><code>Batteria</code></td><td>Sí (heat sheet)</td><td>1</td></tr>
+<tr><td><code>Corsia</code></td><td>Sí (heat sheet)</td><td>4</td></tr>
+<tr><td><code>Atleta</code></td><td>Sí</td><td>García Juan</td></tr>
+<tr><td><code>Evento</code></td><td>Sí</td><td>100m Estilo Libre</td></tr>
+<tr><td><code>Squadra</code></td><td>No</td><td>Sport Club</td></tr>
+<tr><td><code>TempoIscrizione</code></td><td>No</td><td>01:02.45</td></tr>
+</table>
+<h3>Cómo cargar el programa</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>En la pantalla de <strong>configuración</strong>, pulsa <span class="btn-tag blue">📋 SERIES CSV</span>.</span></li>
+<li><span class="step-num">2</span><span>Selecciona el archivo CSV desde tu dispositivo.</span></li>
+<li><span class="step-num">3</span><span>Si el CSV tiene varios eventos, elige el que necesitas y filtra por equipo si lo deseas.</span></li>
+<li><span class="step-num">4</span><span>Los atletas aparecen con calles y series ya asignadas, igual que si los hubieras introducido a mano.</span></li>
+</ul>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Toca cualquier número de <strong>calle</strong> o <strong>serie</strong> para editarlo.</span></li>
+<li><span class="step-num">→</span><span>Los atletas del database se reconocen automáticamente por nombre.</span></li>
+<li><span class="step-num">→</span><span>Durante la carrera usa el banner <strong>◀ ▶</strong> para cambiar de serie.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Reconocimiento automático</strong>Si el atleta ya está en tu base de datos de CronoPat, se vincula por nombre. Los tiempos se guardan en su historial como de costumbre.</div></div>`,
 
       race: `<h3>Salida</h3>
 <p>Dos formas de iniciar el cronómetro:</p>
@@ -1147,10 +1264,10 @@ const T = {
   },
 
   fr: {
-    nav: {start:'Démarrage',db:'Base de données',setup:'Config. course',race:'Pendant course',training:'Entraînement',results:'Résultats',live:'Live',hidden:'Gestes cachés',pro:'PRO',faq:'FAQ'},
+    nav: {start:'Démarrage',db:'Base de données',setup:'Config. course',batterie:'Séries CSV',race:'Pendant course',training:'Entraînement',results:'Résultats',live:'Live',hidden:'Gestes cachés',pro:'PRO',faq:'FAQ'},
     hero_sub: 'Chronomètre professionnel pour la natation, l\'athlétisme et les sports aquatiques.<br>Ce guide vous accompagne de la première installation à l\'usage avancé.',
     badge_langs:'5 langues', badge_themes:'11 thèmes',
-    titles: {start:'Premier lancement',db:'Base de données athlètes',setup:'Configurer une course',race:'Pendant la course',training:'Mode entraînement',results:'Résultats et export',live:'CronoPat Live',hidden:'Gestes cachés',pro:'Version PRO',faq:'Questions fréquentes'},
+    titles: {start:'Premier lancement',db:'Base de données athlètes',setup:'Configurer une course',batterie:'Programme depuis CSV',race:'Pendant la course',training:'Mode entraînement',results:'Résultats et export',live:'CronoPat Live',hidden:'Gestes cachés',pro:'Version PRO',faq:'Questions fréquentes'},
     footer: ['CronoPat &bull; Chronomètre professionnel pour sports aquatiques et athlétisme','Développé par <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contact</a>'],
     bodies: {
       start: `<p>Après l'installation, CronoPat démarre avec un <strong>essai gratuit de 7 jours</strong> avec toutes les fonctions PRO actives. Sans inscription.</p>
@@ -1211,6 +1328,31 @@ const T = {
 <li><span class="step-num">5</span><span>Appuyez sur <span class="btn-tag">NOUVEAU</span> pour ajouter un athlète sans base de données.</span></li>
 </ul>
 <div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Geste caché — Mode cycle de séries</strong>Maintenez <span class="btn-tag">+ SÉRIE</span> ~1 seconde pour activer le <strong>mode cycle</strong>. Quand il est actif, le bouton change de couleur : à la fin de la dernière série, CronoPat propose automatiquement une nouvelle course avec les mêmes athlètes.</div></div>`,
+
+      batterie: `<p>Vous avez déjà le programme de compétition en CSV ? CronoPat l'importe directement et assigne couloirs et séries automatiquement.</p>
+<h3>Format CSV accepté</h3>
+<table>
+<tr><th>Colonne</th><th>Obligatoire</th><th>Exemple</th></tr>
+<tr><td><code>Batteria</code></td><td>Oui (heat sheet)</td><td>1</td></tr>
+<tr><td><code>Corsia</code></td><td>Oui (heat sheet)</td><td>4</td></tr>
+<tr><td><code>Atleta</code></td><td>Oui</td><td>Dupont Paul</td></tr>
+<tr><td><code>Evento</code></td><td>Oui</td><td>100m Nage Libre</td></tr>
+<tr><td><code>Squadra</code></td><td>Non</td><td>Club Nautique</td></tr>
+<tr><td><code>TempoIscrizione</code></td><td>Non</td><td>01:02.45</td></tr>
+</table>
+<h3>Comment charger le programme</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>Dans l'écran de <strong>configuration</strong>, appuyez sur <span class="btn-tag blue">📋 SÉRIES CSV</span>.</span></li>
+<li><span class="step-num">2</span><span>Sélectionnez le fichier CSV depuis votre appareil.</span></li>
+<li><span class="step-num">3</span><span>Si le CSV contient plusieurs épreuves, choisissez celle qui vous intéresse et filtrez par équipe si nécessaire.</span></li>
+<li><span class="step-num">4</span><span>Les athlètes apparaissent avec leurs couloirs et séries déjà assignés.</span></li>
+</ul>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Touchez n'importe quel numéro de <strong>couloir</strong> ou de <strong>série</strong> pour le modifier.</span></li>
+<li><span class="step-num">→</span><span>Les athlètes déjà dans votre base sont reconnus automatiquement par nom.</span></li>
+<li><span class="step-num">→</span><span>En course, utilisez la bannière <strong>◀ ▶</strong> pour naviguer entre les séries.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Reconnaissance automatique</strong>Si l'athlète est déjà dans votre base de données CronoPat, il est associé par nom (sans distinction majuscules/minuscules). Les temps sont enregistrés dans son historique.</div></div>`,
 
       race: `<h3>Départ</h3>
 <p>Deux façons de démarrer le chronomètre :</p>
@@ -1328,10 +1470,10 @@ const T = {
   },
 
   pt: {
-    nav: {start:'Início',db:'Base de dados',setup:'Config. corrida',race:'Durante corrida',training:'Treino',results:'Resultados',live:'Live',hidden:'Gestos ocultos',pro:'PRO',faq:'FAQ'},
+    nav: {start:'Início',db:'Base de dados',setup:'Config. corrida',batterie:'Séries CSV',race:'Durante corrida',training:'Treino',results:'Resultados',live:'Live',hidden:'Gestos ocultos',pro:'PRO',faq:'FAQ'},
     hero_sub: 'Cronómetro profissional para natação, atletismo e desportos aquáticos.<br>Este guia acompanha-te desde a primeira instalação até ao uso avançado.',
     badge_langs:'5 idiomas', badge_themes:'11 temas',
-    titles: {start:'Primeiro arranque',db:'Base de dados de atletas',setup:'Configurar corrida',race:'Durante a corrida',training:'Modo treino',results:'Resultados e exportação',live:'CronoPat Live',hidden:'Gestos ocultos',pro:'Versão PRO',faq:'Perguntas frequentes'},
+    titles: {start:'Primeiro arranque',db:'Base de dados de atletas',setup:'Configurar corrida',batterie:'Programa desde CSV',race:'Durante a corrida',training:'Modo treino',results:'Resultados e exportação',live:'CronoPat Live',hidden:'Gestos ocultos',pro:'Versão PRO',faq:'Perguntas frequentes'},
     footer: ['CronoPat &bull; Cronómetro profissional para desportos aquáticos e atletismo','Desenvolvido por <strong>Energy Zone</strong> &bull; <a href="mailto:patte84@gmail.com">Contato</a>'],
     bodies: {
       start: `<p>Após a instalação, o CronoPat arranca com um <strong>período de teste gratuito de 7 dias</strong> com todas as funções PRO ativas. Sem registo necessário.</p>
@@ -1392,6 +1534,31 @@ const T = {
 <li><span class="step-num">5</span><span>Prime <span class="btn-tag">NOVO</span> para adicionar um atleta sem base de dados.</span></li>
 </ul>
 <div class="callout secret"><span class="callout-icon">🔐</span><div class="callout-body"><strong>Gesto oculto — Modo ciclo de séries</strong>Mantém premido <span class="btn-tag">+ SÉRIE</span> ~1 segundo para ativar o <strong>modo ciclo</strong>. Quando ativo, o botão fica colorido: no fim da última série, o CronoPat propõe automaticamente uma nova corrida com os mesmos atletas.</div></div>`,
+
+      batterie: `<p>Já tens o programa de competição em CSV? O CronoPat importa-o diretamente e atribui corredores e séries automaticamente.</p>
+<h3>Formato CSV aceite</h3>
+<table>
+<tr><th>Coluna</th><th>Obrigatória</th><th>Exemplo</th></tr>
+<tr><td><code>Batteria</code></td><td>Sim (heat sheet)</td><td>1</td></tr>
+<tr><td><code>Corsia</code></td><td>Sim (heat sheet)</td><td>4</td></tr>
+<tr><td><code>Atleta</code></td><td>Sim</td><td>Silva João</td></tr>
+<tr><td><code>Evento</code></td><td>Sim</td><td>100m Crol</td></tr>
+<tr><td><code>Squadra</code></td><td>Não</td><td>Clube Desportivo</td></tr>
+<tr><td><code>TempoIscrizione</code></td><td>Não</td><td>01:02.45</td></tr>
+</table>
+<h3>Como carregar o programa</h3>
+<ul class="steps">
+<li><span class="step-num">1</span><span>No ecrã de <strong>configuração</strong>, prime <span class="btn-tag blue">📋 SÉRIES CSV</span>.</span></li>
+<li><span class="step-num">2</span><span>Seleciona o ficheiro CSV do teu dispositivo.</span></li>
+<li><span class="step-num">3</span><span>Se o CSV tiver vários eventos, escolhe o que precisas e filtra por equipa se quiseres.</span></li>
+<li><span class="step-num">4</span><span>Os atletas aparecem com corredores e séries já atribuídos.</span></li>
+</ul>
+<ul class="steps">
+<li><span class="step-num">→</span><span>Toca em qualquer número de <strong>corredor</strong> ou <strong>série</strong> para o editar.</span></li>
+<li><span class="step-num">→</span><span>Os atletas já na base de dados são reconhecidos automaticamente pelo nome.</span></li>
+<li><span class="step-num">→</span><span>Durante a corrida usa o banner <strong>◀ ▶</strong> para navegar entre séries.</span></li>
+</ul>
+<div class="callout tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Reconhecimento automático</strong>Se o atleta já está na tua base de dados, é associado pelo nome (sem distinção de maiúsculas). Os tempos ficam guardados no seu historial como habitualmente.</div></div>`,
 
       race: `<h3>Partida</h3>
 <p>Duas formas de iniciar o cronómetro:</p>
